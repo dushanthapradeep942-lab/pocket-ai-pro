@@ -4,7 +4,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.OTCHARTS_API_KEY;
 
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(__dirname));
 
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true, apiKeyConfigured: Boolean(API_KEY) });
@@ -37,5 +37,5 @@ app.get("/api/candles", async (req, res) => {
   }
 });
 
-app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "index.html")));
 app.listen(PORT, () => console.log(`POCKET AI PRO listening on ${PORT}`));
