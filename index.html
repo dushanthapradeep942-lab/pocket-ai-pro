@@ -1,12 +1,11 @@
 <!doctype html>
+
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b10">
-<title>POCKET AI PRO</title>
-
-<style>
+<title>POCKET AI PRO</title><style>
 :root{
 --bg:#080b10;--panel:#111821;--line:#2a3542;
 --text:#f4f6f8;--muted:#91a0af;
@@ -42,6 +41,7 @@ button{cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}
 .primary{width:100%;margin-top:11px;padding:14px;border:0;border-radius:10px;background:linear-gradient(90deg,#b99b56,#e5c77f);color:#171208;font-weight:950}
 .secondary{background:#202a36;color:#f3f5f7;border:1px solid #3a4755;border-radius:9px;padding:11px;font-weight:750}
+.danger{background:#301923;color:#ff7180;border:1px solid #70313d;border-radius:9px;padding:11px;font-weight:800;width:100%;margin-top:10px}
 .signalbox{text-align:center;min-height:285px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .direction{font-size:37px;font-weight:950}
 .up{color:var(--green)}
@@ -70,85 +70,53 @@ th{color:var(--muted)}
 .analysis-item span{display:block;font-size:10px;color:var(--muted)}
 .analysis-item b{font-size:12px}
 @media(min-width:600px){body{padding:18px 0}.app{border:1px solid #293644;border-radius:17px;overflow:hidden}}
-</style>
-</head>
-
-<body>
-<main class="app">
-
-<header class="header">
+</style></head><body>
+<main class="app"><header class="header">
 <div>
 <div class="brand">POCKET <span>AI PRO</span></div>
 <div style="font-size:9px;color:#8190a0;letter-spacing:1.5px">SIGNAL ASSISTANT</div>
 </div>
 <span class="tag" id="conn">● NOT CONNECTED</span>
-</header>
-
-<div class="content">
-
-<section class="screen active" id="signalScreen">
+</header><div class="content"><section class="screen active" id="signalScreen">
 <div class="headrow">
 <div class="headname">✦ AI Trading Signal</div>
 <button class="icon" id="openSettings">⚙</button>
-</div>
-
-<div class="card">
+</div><div class="card">
 <div class="pair" id="pairTitle">EUR/USD <span class="chip">OTC</span></div>
 <div class="muted">Selected market · <span id="frameTitle">5 seconds</span></div>
-</div>
-
-<div class="card">
-<div class="label">ADVANCED ANALYSIS ENGINE</div>
-
-<div class="engine">
+</div><div class="card">
+<div class="label">ADVANCED ANALYSIS ENGINE</div><div class="engine">
 <div class="ico">✣</div>
 <div><div class="engname">Haar Wavelet</div><div class="engdesc">Multi-scale price decomposition</div></div>
 <span class="engstate" id="waveState">READY</span>
-</div>
-
-<div class="engine">
+</div><div class="engine">
 <div class="ico">⌁</div>
 <div><div class="engname">Kalman Filter</div><div class="engdesc">Adaptive noise reduction</div></div>
 <span class="engstate" id="kalState">READY</span>
-</div>
-
-<div class="engine">
+</div><div class="engine">
 <div class="ico">▥</div>
 <div><div class="engname">PACF Analysis</div><div class="engdesc">Partial autocorrelation of returns</div></div>
 <span class="engstate" id="pacfState">READY</span>
-</div>
-
-<div class="entry">
+</div><div class="entry">
 <span class="dot"></span>
 <span id="entry">Looking for an entry</span>
 <span class="engstate" id="entryState">READY</span>
-</div>
+</div><button class="primary" id="getSignal">GET SIGNAL</button>
 
-<button class="primary" id="getSignal">GET SIGNAL</button>
 <div class="muted" style="text-align:center;margin-top:8px">Market candles are requested when you press the button.</div>
-</div>
-
-<div class="card signalbox" id="result">
+</div><div class="card signalbox" id="result">
 <div class="label">LATEST SIGNAL</div>
 <div class="direction wait">WAIT</div>
 <div class="muted">Connect market data to analyze.</div>
-</div>
-
-<div class="card" id="details" style="display:none">
+</div><div class="card" id="details" style="display:none">
 <div class="label">ENGINE DETAILS</div>
 <div class="analysis-grid" id="analysisDetails"></div>
-</div>
-
-<div class="notice">Signals are experimental indicator outputs, not guaranteed predictions. Test in demo mode first. No trades are placed automatically.</div>
-</section>
-
-<section class="screen" id="settingsScreen">
+</div><div class="notice">Signals are experimental indicator outputs, not guaranteed predictions. Test in demo mode first. No trades are placed automatically.</div>
+</section><section class="screen" id="settingsScreen">
 <div class="headrow">
 <div class="headname">Market settings</div>
 <button class="icon" id="closeSettings">✕</button>
-</div>
-
-<div class="card">
+</div><div class="card">
 <div class="label">MARKET SOURCE</div>
 <div class="formrow">
 <div class="field">
@@ -168,9 +136,7 @@ th{color:var(--muted)}
 <option value="AUDUSD_otc">AUD/USD</option>
 </select>
 </div>
-</div>
-
-<div class="field" style="margin-top:11px">
+</div><div class="field" style="margin-top:11px">
 <label>Timeframe</label>
 <select id="tf">
 <option value="5">5 seconds</option>
@@ -178,16 +144,10 @@ th{color:var(--muted)}
 <option value="30">30 seconds</option>
 <option value="60">1 minute</option>
 </select>
-</div>
-
-<div class="status">API key is configured privately on the hosting server. Never paste your API key, Pocket Option password or SSID here.</div>
+</div><div class="status">API key is configured privately on the hosting server. Never paste your API key, Pocket Option password or SSID here.</div>
 <button class="primary" id="saveSettings">SAVE SETTINGS</button>
-</div>
-
-<div class="notice">OTCharts is an independent third-party read-only data provider, not Pocket Option. Data availability depends on your API plan and instrument access.</div>
-</section>
-
-<section class="screen" id="historyScreen">
+</div><div class="notice">OTCharts is an independent third-party read-only data provider, not Pocket Option. Data availability depends on your API plan and instrument access.</div>
+</section><section class="screen" id="historyScreen">
 <div class="headrow">
 <div class="headname">Signal history</div>
 <button class="icon" id="clearHistory">Clear</button>
@@ -198,21 +158,15 @@ th{color:var(--muted)}
 <tbody id="history"><tr><td colspan="4">No signals yet</td></tr></tbody>
 </table>
 </div>
-</section>
-
-<section class="screen" id="accountScreen">
-<div class="headrow"><div class="headname">Result tracker</div></div>
-
-<div class="card">
+</section><section class="screen" id="accountScreen">
+<div class="headrow"><div class="headname">Result tracker</div></div><div class="card">
 <div class="label">SIGNAL COUNTS</div>
 <div class="stats">
 <div class="stat"><span class="muted">BUY</span><b class="up" id="buyCount">0</b></div>
 <div class="stat"><span class="muted">SELL</span><b class="down" id="sellCount">0</b></div>
 <div class="stat"><span class="muted">WAIT</span><b id="waitCount">0</b></div>
 </div>
-</div>
-
-<div class="card">
+</div><div class="card">
 <div class="label">TRADE RESULTS</div>
 <div class="stats">
 <div class="stat"><span class="muted">Wins</span><b class="up" id="wins">0</b></div>
@@ -222,24 +176,17 @@ th{color:var(--muted)}
 <div class="actions">
 <button class="secondary" id="win">MARK WIN</button>
 <button class="secondary" id="loss">MARK LOSS</button>
-</div>
+</div><button class="danger" id="clearResults">CLEAR RESULTS</button>
+
 <p class="muted">Manually record the result after expiry. Trades are not verified against your account.</p>
-</div>
-
-<div class="notice">Win rate is calculated from manually recorded wins and losses. It is not a guarantee of future results.</div>
-</section>
-
-</div>
-
-<nav class="nav">
+</div><div class="notice">Win rate is calculated from manually recorded wins and losses. It is not a guarantee of future results.</div>
+</section></div><nav class="nav">
 <button class="active" data-screen="signalScreen"><b>⌂</b>Signal</button>
 <button data-screen="accountScreen"><b>♙</b>Results</button>
 <button data-screen="historyScreen"><b>◷</b>History</button>
 <button data-screen="settingsScreen"><b>⚙</b>Settings</button>
 </nav>
-</main>
-
-<script>
+</main><script>
 const $=id=>document.getElementById(id);
 
 let tf=5,venue='otc',symbol='EURUSD_otc';
@@ -380,7 +327,6 @@ if(losses===0)return gains===0?50:100;
 return 100-100/(1+gains/losses);
 }
 
-/* Adaptive scalar Kalman filter */
 function kalmanSeries(a){
 let x=a[0],p=1;
 const q=0.000001;
@@ -406,7 +352,6 @@ const m=a.reduce((s,x)=>s+x,0)/a.length;
 return a.reduce((s,x)=>s+(x-m)**2,0)/a.length;
 }
 
-/* Haar wavelet: multi-level average/detail decomposition */
 function haarAnalysis(prices){
 let current=prices.slice(-64);
 const levels=[];
@@ -432,7 +377,6 @@ strength:levels.length?Math.abs(recent)/levels.length:0
 };
 }
 
-/* Partial autocorrelation using Durbin-Levinson recursion */
 function pacfAnalysis(prices,maxLag=3){
 const returns=[];
 for(let i=1;i<prices.length;i++){
@@ -482,7 +426,6 @@ const momentumDirection=Math.sign(momentum);
 const waveDirection=wave.direction;
 const pacfValue=pacf.values[0]||0;
 
-/* Neutral zones reduce forced directional decisions */
 const rsiDirection=rv>=55&&rv<75?1:rv<=45&&rv>25?-1:0;
 const components=[
 {label:'EMA trend',value:trendDirection},
@@ -499,7 +442,6 @@ const negative=components.filter(x=>x.value===-1).length;
 const aligned=Math.max(positive,negative);
 const direction=score>=4?'HIGHER':score<=-4?'LOWER':'WAIT';
 
-/* Confirmation: trend, wavelet and Kalman must not oppose the signal */
 let confirmed=false;
 if(direction==='HIGHER'){
 confirmed=trendDirection===1&&waveDirection===1&&kalDirection===1&&rv<75;
@@ -644,10 +586,19 @@ update();
 saveData();
 };
 
+/* Clear only trade results; keep signal counts and history */
+$('clearResults').onclick=()=>{
+if(!confirm('Clear all Wins, Losses and Win Rate? Signal counts and History will remain.'))return;
+wins=0;
+losses=0;
+update();
+saveData();
+alert('Trade results cleared successfully.');
+};
+
 loadData();
 loadSettings();
 renderHistory();
 update();
-</script>
-</body>
+</script></body>
 </html>
