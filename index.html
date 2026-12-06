@@ -118,7 +118,7 @@ th{color:var(--muted)}
 
 <div class="engine">
 <div class="ico">↗</div>
-<div><div class="engname">MA 50 / MA 200</div><div class="engdesc">Long-term trend confirmation</div></div>
+<div><div class="engname">MA 20 / MA 30</div><div class="engdesc">Short-term trend confirmation</div></div>
 <span class="engstate" id="maState">READY</span>
 </div>
 
@@ -517,16 +517,16 @@ const momentumDirection=Math.sign(momentum);
 const waveDirection=wave.direction;
 const pacfValue=pacf.values[0]||0;
 
-const ma50=sma(prices,50);
-const ma200=sma(prices,200);
+const ma20=sma(prices,20);
+const ma30=sma(prices,30);
 
-if(ma50===null||ma200===null){
-throw Error('Not enough candles for MA 200. Need at least 200 candles.');
+if(ma20===null||ma30===null){
+throw Error('Not enough candles for MA 30. Need at least 30 candles.');
 }
 
-const longTrend=ma50>ma200?1:ma50<ma200?-1:0;
-const maPriceTrend=last>ma50&&last>ma200?1:
-last<ma50&&last<ma200?-1:0;
+const longTrend=ma20>ma30?1:ma20<ma30?-1:0;
+const maPriceTrend=last>ma20&&last>ma30?1:
+last<ma20&&last<ma30?-1:0;
 
 const sr=supportResistance(prices);
 const distanceToSupport=last-sr.support;
@@ -586,7 +586,7 @@ return {
 signal,rawDirection,score,aligned,components,
 e9,e21,rv,kalman:kal.at(-1),
 wave,pacfValue,momentum,last,confirmed,
-ma50,ma200,longTrend,maPriceTrend,
+ma20,ma30,longTrend,maPriceTrend,
 support:sr.support,resistance:sr.resistance,
 nearSupport,nearResistance,
 momentumDirection
@@ -603,9 +603,9 @@ const rows=[
 ['EMA trend',result.e9>result.e21?'UP':'DOWN'],
 ['RSI',result.rv.toFixed(1)],
 ['Kalman',result.kalman.toPrecision(8)],
-['MA 50',result.ma50.toFixed(6)],
-['MA 200',result.ma200.toFixed(6)],
-['Long trend',result.longTrend>0?'UP':result.longTrend<0?'DOWN':'FLAT'],
+['MA 20',result.ma20.toFixed(6)],
+['MA 30',result.ma30.toFixed(6)],
+['Short trend',result.longTrend>0?'UP':result.longTrend<0?'DOWN':'FLAT'],
 ['Price vs MA',result.maPriceTrend>0?'UP':result.maPriceTrend<0?'DOWN':'MIXED'],
 ['Support',result.support.toFixed(6)],
 ['Resistance',result.resistance.toFixed(6)],
@@ -680,7 +680,7 @@ if(!response.ok)throw Error(data.error||'Market data request failed');
 if(!data||!Array.isArray(data.candles))throw Error('Candle data format not recognized');
 
 const bars=data.candles;
-if(bars.length<200)throw Error('Not enough candles. MA 200 needs at least 200 candles. Received: '+bars.length);
+if(bars.length<30)throw Error('Not enough candles. MA 30 needs at least 30 candles. Received: '+bars.length);
 
 const prices=bars.map(x=>Number(x.close));
 if(prices.some(x=>!Number.isFinite(x)||x<=0))throw Error('Invalid candle prices received.');
@@ -704,7 +704,7 @@ $('result').innerHTML=`
 <div class="metric">${result.aligned}/6 old indicators aligned</div>
 <div class="muted">Score: ${result.score} · RSI: ${result.rv.toFixed(1)}</div>
 <div class="muted">Last close: ${result.last}</div>
-<div class="muted">MA 50: ${result.ma50.toFixed(6)} · MA 200: ${result.ma200.toFixed(6)}</div>
+<div class="muted">MA 20: ${result.ma20.toFixed(6)} · MA 30: ${result.ma30.toFixed(6)}</div>
 <div class="muted">Support: ${result.support.toFixed(6)}</div>
 <div class="muted">Resistance: ${result.resistance.toFixed(6)}</div>
 <div class="muted">Momentum: ${result.momentumDirection>0?'UP':result.momentumDirection<0?'DOWN':'FLAT'}</div>
