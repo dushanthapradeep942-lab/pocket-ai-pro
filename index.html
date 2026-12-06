@@ -9,149 +9,57 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#080d12;
- color:#fff;
+ margin:0;background:#080d12;color:#fff;
  font-family:Arial,sans-serif;
 }
 header{
- text-align:center;
- padding:22px 10px;
- background:#0d171b;
- border-bottom:1px solid #173c30;
+ text-align:center;padding:22px 10px;
+ background:#0d171b;border-bottom:1px solid #173c30;
 }
-header h1{
- margin:0;
- color:#00e69a;
- font-size:27px;
- letter-spacing:1px;
-}
-header p{
- margin:6px 0 0;
- color:#b5c5c0;
- font-size:13px;
- letter-spacing:3px;
-}
-nav{
- display:flex;
- justify-content:center;
- gap:8px;
- padding:14px 5px;
-}
+header h1{margin:0;color:#00e69a;font-size:27px}
+header p{margin:6px 0 0;color:#b5c5c0;font-size:13px;letter-spacing:3px}
+nav{display:flex;justify-content:center;gap:8px;padding:14px 5px}
 nav button{
- background:#14221f;
- color:#b9c9c3;
- border:1px solid #244238;
- padding:11px 18px;
- border-radius:8px;
+ background:#14221f;color:#b9c9c3;border:1px solid #244238;
+ padding:11px 18px;border-radius:8px;
 }
-nav button.active{
- background:#00b879;
- color:#00170e;
- font-weight:bold;
-}
-.container{
- max-width:600px;
- margin:auto;
- padding:12px;
-}
+nav button.active{background:#00b879;color:#00170e;font-weight:bold}
+.container{max-width:600px;margin:auto;padding:12px}
 .card{
- background:#101b20;
- border:1px solid #1c3a31;
- border-radius:13px;
- padding:17px;
- margin-bottom:14px;
+ background:#101b20;border:1px solid #1c3a31;
+ border-radius:13px;padding:17px;margin-bottom:14px;
 }
-h2{
- margin:0 0 14px;
- font-size:18px;
- color:#00e69a;
-}
-label{
- display:block;
- color:#a9bbb4;
- font-size:13px;
- margin:12px 0 7px;
-}
+h2{margin:0 0 14px;font-size:18px;color:#00e69a}
+label{display:block;color:#a9bbb4;font-size:13px;margin:12px 0 7px}
 select{
- width:100%;
- padding:13px;
- border-radius:8px;
- border:1px solid #315348;
- background:#0a1216;
- color:white;
- font-size:15px;
+ width:100%;padding:13px;border-radius:8px;
+ border:1px solid #315348;background:#0a1216;
+ color:white;font-size:15px;
 }
-button{
- cursor:pointer;
-}
+button{cursor:pointer}
 .mainbtn{
- width:100%;
- border:0;
- border-radius:9px;
- padding:15px;
- background:#00d58d;
- color:#00170d;
- font-size:16px;
- font-weight:bold;
- margin-top:15px;
+ width:100%;border:0;border-radius:9px;padding:15px;
+ background:#00d58d;color:#00170d;font-size:16px;
+ font-weight:bold;margin-top:15px;
 }
-.mainbtn:disabled{
- opacity:.5;
-}
+.mainbtn:disabled{opacity:.5}
 .signal{
- text-align:center;
- font-size:43px;
- font-weight:bold;
- color:#ffd34e;
- padding:12px;
+ text-align:center;font-size:43px;font-weight:bold;
+ color:#ffd34e;padding:12px;
 }
-.details{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-.detail{
- background:#0a1317;
- border-radius:8px;
- padding:12px;
-}
-.detail small{
- display:block;
- color:#8fa49b;
- margin-bottom:7px;
-}
-.detail strong{
- font-size:16px;
-}
-.status{
- color:#ffd34e;
- font-weight:bold;
-}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detail{background:#0a1317;border-radius:8px;padding:12px;overflow-wrap:anywhere}
+.detail small{display:block;color:#8fa49b;margin-bottom:7px}
+.detail strong{font-size:15px}
+.status{color:#ffd34e;font-weight:bold}
 .good{color:#00e69a}
 .bad{color:#ff6464}
-.history{
- font-size:13px;
- line-height:1.8;
- color:#bdcbc5;
-}
-.history div{
- border-bottom:1px solid #20332d;
- padding:7px 0;
-}
-.notice{
- color:#91a69c;
- font-size:12px;
- line-height:1.6;
-}
+.history{font-size:13px;line-height:1.8;color:#bdcbc5}
+.history div{border-bottom:1px solid #20332d;padding:7px 0}
+.notice{color:#91a69c;font-size:12px;line-height:1.6}
 .page{display:none}
 .page.active{display:block}
-footer{
- text-align:center;
- color:#61766c;
- font-size:11px;
- padding:20px;
-}
+footer{text-align:center;color:#61766c;font-size:11px;padding:20px}
 </style>
 </head>
 
@@ -170,14 +78,453 @@ footer{
 
 <div class="container">
 
-<!-- PAIRS PAGE -->
 <section id="pairs" class="page active">
-
  <div class="card">
   <h2>Currency Pair</h2>
-
   <label>Select Trading Pair</label>
-
   <select id="pair">
    <option value="EURUSD">EUR/USD</option>
-   <option value="GBPUSD">
+   <option value="GBPUSD">GBP/USD</option>
+   <option value="USDJPY">USD/JPY</option>
+   <option value="AUDUSD">AUD/USD</option>
+  </select>
+  <p class="notice">
+   Forex pairs only. OTC pairs are not supported by this data source.
+  </p>
+ </div>
+</section>
+
+<section id="time" class="page">
+ <div class="card">
+  <h2>Time Frame</h2>
+  <label>Select Analysis Time</label>
+  <select id="timeframe">
+   <option value="3">3 Seconds</option>
+   <option value="5">5 Seconds</option>
+   <option value="10">10 Seconds</option>
+   <option value="15">15 Seconds</option>
+   <option value="30" selected>30 Seconds</option>
+   <option value="60">1 Minute</option>
+   <option value="120">2 Minutes</option>
+   <option value="180">3 Minutes</option>
+   <option value="300">5 Minutes</option>
+  </select>
+  <p class="notice">
+   Data is checked approximately every 5 seconds.
+   Short timeframes may not receive enough price updates for reliable analysis.
+  </p>
+ </div>
+</section>
+
+<section id="signal" class="page">
+
+ <div class="card">
+  <h2>Live Market Analysis</h2>
+  <div class="signal" id="signalText">WAIT</div>
+
+  <div class="details">
+   <div class="detail">
+    <small>Currency Pair</small>
+    <strong id="showPair">EUR/USD</strong>
+   </div>
+   <div class="detail">
+    <small>Time Frame</small>
+    <strong id="showTime">30s</strong>
+   </div>
+   <div class="detail">
+    <small>Rule Alignment</small>
+    <strong id="confidence">--</strong>
+   </div>
+   <div class="detail">
+    <small>System Status</small>
+    <strong id="systemStatus" class="status">STOPPED</strong>
+   </div>
+  </div>
+
+  <button class="mainbtn" id="startBtn" onclick="startScanner()">
+   START LIVE ANALYSIS
+  </button>
+  <button class="mainbtn" style="background:#263c35;color:white"
+   onclick="stopScanner()">STOP SCANNER</button>
+ </div>
+
+ <div class="card">
+  <h2>Live Market Price</h2>
+  <div class="details">
+   <div class="detail"><small>Bid</small><strong id="bid">--</strong></div>
+   <div class="detail"><small>Ask</small><strong id="ask">--</strong></div>
+   <div class="detail"><small>Market Price</small><strong id="price">--</strong></div>
+   <div class="detail"><small>Last Update</small><strong id="updated">--</strong></div>
+  </div>
+  <p class="notice" id="connectionText">Scanner is stopped.</p>
+ </div>
+
+ <div class="card">
+  <h2>Signal History</h2>
+  <div id="history" class="history">No signals yet.</div>
+ </div>
+
+ <div class="card">
+  <h2>Scanner Information</h2>
+  <p class="notice">
+   Analysis method: EMA 9 / EMA 21 + RSI 14<br>
+   Data source: Biquote public API<br>
+   Update interval: Approximately 5 seconds<br>
+   Mode: Signal only. No automatic trading.
+  </p>
+  <p class="notice">
+   Signals are rule-based estimates, not guaranteed predictions.
+   Biquote prices may differ from Pocket Option prices.
+  </p>
+ </div>
+
+</section>
+</div>
+
+<footer>
+ SUREYA AI TRADING PRO<br>
+ Demo testing is recommended before any trading decision.
+</footer>
+
+<script>
+let timer=null;
+let running=false;
+let busy=false;
+
+let candles=[];
+let currentCandle=null;
+let historyItems=[];
+let lastPriceTime=0;
+let lastSignalBucket=null;
+
+const POLL_INTERVAL=5000;
+
+const pairNames={
+ EURUSD:"EUR/USD",
+ GBPUSD:"GBP/USD",
+ USDJPY:"USD/JPY",
+ AUDUSD:"AUD/USD"
+};
+
+function showPage(page,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(page).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+}
+
+function selectedPair(){
+ return document.getElementById("pair").value;
+}
+
+function selectedTime(){
+ return Number(document.getElementById("timeframe").value);
+}
+
+function setStatus(message,type="normal"){
+ const el=document.getElementById("systemStatus");
+ el.textContent=message;
+ el.className=type==="good"?"good":type==="bad"?"bad":"status";
+}
+
+function showWait(message){
+ const el=document.getElementById("signalText");
+ el.textContent="WAIT";
+ el.style.color="#ffd34e";
+ document.getElementById("confidence").textContent="--";
+ if(message)document.getElementById("connectionText").textContent=message;
+}
+
+function resetAnalysis(){
+ candles=[];
+ currentCandle=null;
+ lastSignalBucket=null;
+ lastPriceTime=0;
+ showWait("Waiting for fresh market data...");
+}
+
+function addPrice(price,timestamp){
+ const seconds=selectedTime();
+ const bucket=Math.floor(timestamp/(seconds*1000));
+
+ if(!currentCandle){
+  currentCandle={bucket,open:price,high:price,low:price,close:price};
+  return;
+ }
+
+ if(bucket===currentCandle.bucket){
+  currentCandle.high=Math.max(currentCandle.high,price);
+  currentCandle.low=Math.min(currentCandle.low,price);
+  currentCandle.close=price;
+ }else if(bucket>currentCandle.bucket){
+  candles.push(currentCandle);
+  if(candles.length>150)candles.shift();
+
+  currentCandle={bucket,open:price,high:price,low:price,close:price};
+  analyzeMarket();
+ }
+}
+
+function ema(values,period){
+ if(values.length<period)return null;
+ let result=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+ const multiplier=2/(period+1);
+ for(let i=period;i<values.length;i++){
+  result=(values[i]-result)*multiplier+result;
+ }
+ return result;
+}
+
+function calculateRSI(values,period=14){
+ if(values.length<=period)return null;
+ let gains=0,losses=0;
+
+ for(let i=1;i<=period;i++){
+  const change=values[i]-values[i-1];
+  if(change>0)gains+=change;
+  else losses-=change;
+ }
+
+ let avgGain=gains/period;
+ let avgLoss=losses/period;
+
+ for(let i=period+1;i<values.length;i++){
+  const change=values[i]-values[i-1];
+  const gain=Math.max(change,0);
+  const loss=Math.max(-change,0);
+  avgGain=(avgGain*(period-1)+gain)/period;
+  avgLoss=(avgLoss*(period-1)+loss)/period;
+ }
+
+ if(avgLoss===0)return 100;
+ const rs=avgGain/avgLoss;
+ return 100-(100/(1+rs));
+}
+
+function analyzeMarket(){
+ if(selectedTime()<15){
+  showWait("This 5-second polling feed is not suitable for reliable 3s-10s signals.");
+  return;
+ }
+
+ if(candles.length<22){
+  showWait("Collecting candles: "+candles.length+"/22");
+  return;
+ }
+
+ const values=candles.map(c=>c.close);
+ const fast=ema(values,9);
+ const slow=ema(values,21);
+ const rsi=calculateRSI(values,14);
+
+ if(fast===null||slow===null||rsi===null){
+  showWait("Waiting for sufficient data.");
+  return;
+ }
+
+ const last=candles[candles.length-1];
+ const previous=candles[candles.length-2];
+
+ if(lastSignalBucket===last.bucket)return;
+
+ let bullish=0;
+ let bearish=0;
+
+ if(fast>slow)bullish++;
+ if(fast<slow)bearish++;
+
+ if(rsi>50&&rsi<70)bullish++;
+ if(rsi<50&&rsi>30)bearish++;
+
+ if(last.close>last.open)bullish++;
+ if(last.close<last.open)bearish++;
+
+ if(last.close>previous.close)bullish++;
+ if(last.close<previous.close)bearish++;
+
+ let signal="WAIT";
+
+ if(bullish>=3&&bullish>bearish)signal="BUY";
+ if(bearish>=3&&bearish>bullish)signal="SELL";
+
+ lastSignalBucket=last.bucket;
+
+ if(signal==="WAIT"){
+  showWait("No clear direction. Waiting.");
+  return;
+ }
+
+ const el=document.getElementById("signalText");
+ el.textContent=signal;
+ el.style.color=signal==="BUY"?"#00e69a":"#ff6464";
+
+ document.getElementById("confidence").textContent=
+  "3+ rules aligned";
+
+ addHistory(signal);
+}
+
+function addHistory(signal){
+ const item={
+  signal,
+  pair:pairNames[selectedPair()],
+  time:new Date().toLocaleTimeString()
+ };
+ historyItems.unshift(item);
+ if(historyItems.length>20)historyItems.pop();
+
+ document.getElementById("history").innerHTML=
+  historyItems.map(item=>{
+   const color=item.signal==="BUY"?"#00e69a":"#ff6464";
+   return `<div><strong style="color:${color}">${item.signal}</strong>
+   - ${item.pair} - ${item.time}</div>`;
+  }).join("");
+}
+
+async function fetchMarketData(){
+ if(!running||busy)return;
+ busy=true;
+
+ const pair=selectedPair();
+
+ try{
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),10000);
+
+  let response;
+  try{
+   response=await fetch("https://biquote.io/api/"+pair,{
+    method:"GET",
+    cache:"no-store",
+    signal:controller.signal
+   });
+  }finally{
+   clearTimeout(timeout);
+  }
+
+  if(!response.ok){
+   throw new Error("API returned HTTP "+response.status);
+  }
+
+  const data=await response.json();
+
+  if(!running)return;
+
+  if(data.symbol!==pair){
+   throw new Error("Unexpected currency pair from API");
+  }
+
+  if(data.marketState!=="open"){
+   showWait("Market is CLOSED. Waiting for market to open.");
+   setStatus("MARKET CLOSED");
+   return;
+  }
+
+  if(data.stale===true){
+   showWait("Market price is old. Waiting for fresh data.");
+   setStatus("STALE DATA");
+   return;
+  }
+
+  if(typeof data.mid!=="number"||!Number.isFinite(data.mid)){
+   throw new Error("Invalid price data");
+  }
+
+  const quoteAge=Number(data.quoteAgeSeconds);
+
+  if(!Number.isFinite(quoteAge)||quoteAge>30){
+   showWait("Quote is too old. Waiting for a fresh price.");
+   setStatus("STALE DATA");
+   return;
+  }
+
+  const timestamp=Date.parse(data.timestamp);
+
+  if(!Number.isFinite(timestamp)){
+   throw new Error("Invalid price timestamp");
+  }
+
+  if(timestamp<=lastPriceTime){
+   setStatus("WAITING FOR UPDATE");
+   document.getElementById("connectionText").textContent=
+    "Connected. Waiting for a new market price update.";
+   return;
+  }
+
+  lastPriceTime=timestamp;
+
+  document.getElementById("bid").textContent=data.bid;
+  document.getElementById("ask").textContent=data.ask;
+  document.getElementById("price").textContent=data.mid;
+  document.getElementById("updated").textContent=
+   new Date(timestamp).toLocaleTimeString();
+
+  document.getElementById("showPair").textContent=pairNames[pair];
+  document.getElementById("showTime").textContent=
+   selectedTime()>=60?(selectedTime()/60)+"m":selectedTime()+"s";
+
+  setStatus("CONNECTED","good");
+
+  document.getElementById("connectionText").textContent=
+   "Fresh market price received. Analysing...";
+
+  addPrice(data.mid,timestamp);
+
+ }catch(error){
+  if(!running)return;
+  console.error(error);
+
+  showWait("Feed error: "+error.message);
+  setStatus("CONNECTION ERROR","bad");
+
+ }finally{
+  busy=false;
+ }
+}
+
+function startScanner(){
+ if(running)return;
+
+ running=true;
+ resetAnalysis();
+
+ document.getElementById("startBtn").disabled=true;
+ setStatus("CONNECTING");
+ document.getElementById("connectionText").textContent=
+  "Connecting to market data feed...";
+
+ fetchMarketData();
+ timer=setInterval(fetchMarketData,POLL_INTERVAL);
+}
+
+function stopScanner(){
+ running=false;
+
+ if(timer){
+  clearInterval(timer);
+  timer=null;
+ }
+
+ document.getElementById("startBtn").disabled=false;
+ setStatus("STOPPED");
+ showWait("Scanner stopped.");
+}
+
+document.getElementById("pair").addEventListener("change",()=>{
+ resetAnalysis();
+ document.getElementById("showPair").textContent=pairNames[selectedPair()];
+});
+
+document.getElementById("timeframe").addEventListener("change",()=>{
+ resetAnalysis();
+ const seconds=selectedTime();
+ document.getElementById("showTime").textContent=
+  seconds>=60?(seconds/60)+"m":seconds+"s";
+});
+
+document.getElementById("showPair").textContent=pairNames[selectedPair()];
+document.getElementById("showTime").textContent="30s";
+</script>
+
+</body>
+</html>
