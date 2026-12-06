@@ -3,1105 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>SUREYA AI TRADING PRO V1</title>
+<meta name="theme-color" content="#080d12">
+<title>SUREYA AI TRADING PRO</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
+*{box-sizing:border-box}
 body{
-font-family:Arial,sans-serif;
-background:#080d18;
-color:white;
-min-height:100vh
+ margin:0;
+ background:#080d12;
+ color:#fff;
+ font-family:Arial,sans-serif;
 }
-
-.app{
-width:100%;
-max-width:480px;
-min-height:100vh;
-margin:auto;
-padding:22px 18px;
-background:linear-gradient(160deg,#101b2d,#080d18 65%)
-}
-
 header{
-text-align:center;
-padding:18px 5px 25px
+ text-align:center;
+ padding:22px 10px;
+ background:#0d171b;
+ border-bottom:1px solid #173c30;
 }
-
-.logo{
-color:#00f5a0;
-font-size:29px;
-font-weight:900;
-letter-spacing:2px
+header h1{
+ margin:0;
+ color:#00e69a;
+ font-size:27px;
+ letter-spacing:1px;
 }
-
-.subtitle{
-font-size:16px;
-letter-spacing:4px;
-margin-top:7px
+header p{
+ margin:6px 0 0;
+ color:#b5c5c0;
+ font-size:13px;
+ letter-spacing:3px;
 }
-
-.version{
-color:#8da4bd;
-font-size:11px;
-margin-top:9px;
-letter-spacing:2px
+nav{
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ padding:14px 5px;
 }
-
-.nav{
-display:flex;
-gap:8px;
-margin-bottom:25px
+nav button{
+ background:#14221f;
+ color:#b9c9c3;
+ border:1px solid #244238;
+ padding:11px 18px;
+ border-radius:8px;
 }
-
-.nav button{
-flex:1;
-padding:12px 5px;
-background:#172438;
-border:1px solid #263c55;
-border-radius:10px;
-color:#8fa9c5;
-font-weight:bold
+nav button.active{
+ background:#00b879;
+ color:#00170e;
+ font-weight:bold;
 }
-
-.nav button.active{
-background:#00c987;
-color:#06150f;
-border-color:#00f5a0
+.container{
+ max-width:600px;
+ margin:auto;
+ padding:12px;
 }
-
+.card{
+ background:#101b20;
+ border:1px solid #1c3a31;
+ border-radius:13px;
+ padding:17px;
+ margin-bottom:14px;
+}
+h2{
+ margin:0 0 14px;
+ font-size:18px;
+ color:#00e69a;
+}
+label{
+ display:block;
+ color:#a9bbb4;
+ font-size:13px;
+ margin:12px 0 7px;
+}
+select{
+ width:100%;
+ padding:13px;
+ border-radius:8px;
+ border:1px solid #315348;
+ background:#0a1216;
+ color:white;
+ font-size:15px;
+}
+button{
+ cursor:pointer;
+}
+.mainbtn{
+ width:100%;
+ border:0;
+ border-radius:9px;
+ padding:15px;
+ background:#00d58d;
+ color:#00170d;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:15px;
+}
+.mainbtn:disabled{
+ opacity:.5;
+}
+.signal{
+ text-align:center;
+ font-size:43px;
+ font-weight:bold;
+ color:#ffd34e;
+ padding:12px;
+}
+.details{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.detail{
+ background:#0a1317;
+ border-radius:8px;
+ padding:12px;
+}
+.detail small{
+ display:block;
+ color:#8fa49b;
+ margin-bottom:7px;
+}
+.detail strong{
+ font-size:16px;
+}
+.status{
+ color:#ffd34e;
+ font-weight:bold;
+}
+.good{color:#00e69a}
+.bad{color:#ff6464}
+.history{
+ font-size:13px;
+ line-height:1.8;
+ color:#bdcbc5;
+}
+.history div{
+ border-bottom:1px solid #20332d;
+ padding:7px 0;
+}
+.notice{
+ color:#91a69c;
+ font-size:12px;
+ line-height:1.6;
+}
 .page{display:none}
 .page.active{display:block}
-
-.heading{
-font-size:22px;
-font-weight:bold;
-margin-bottom:8px
-}
-
-.description{
-color:#91a5bd;
-font-size:13px;
-margin-bottom:22px
-}
-
-.section-label{
-color:#00e89a;
-font-size:12px;
-font-weight:bold;
-letter-spacing:1.5px;
-margin:22px 0 12px
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:11px
-}
-
-.option{
-padding:18px 10px;
-background:#142238;
-border:1px solid #263c55;
-border-radius:13px;
-text-align:center;
-cursor:pointer
-}
-
-.option.selected{
-border:2px solid #00f5a0;
-background:#12352f
-}
-
-.option strong{
-display:block;
-font-size:18px;
-color:white
-}
-
-.option small{
-display:block;
-margin-top:7px;
-font-size:11px;
-color:#91a9c1
-}
-
-.option.selected strong{color:#00f5a0}
-
-.button{
-width:100%;
-padding:16px;
-margin-top:22px;
-border:none;
-border-radius:12px;
-background:linear-gradient(90deg,#00c987,#00f5a0);
-color:#06150f;
-font-size:15px;
-font-weight:900;
-letter-spacing:1px;
-cursor:pointer
-}
-
-.button:disabled{opacity:.5}
-
-.back{
-width:100%;
-padding:13px;
-margin-top:12px;
-border:1px solid #30445d;
-border-radius:10px;
-background:#142238;
-color:white;
-font-weight:bold
-}
-
-.card{
-background:#142238;
-border:1px solid #263c55;
-border-radius:15px;
-padding:19px;
-margin-top:15px
-}
-
-.card-title{
-color:#91a9c1;
-font-size:12px;
-letter-spacing:1.5px;
-font-weight:bold
-}
-
-.signal{
-text-align:center;
-padding:25px 10px;
-color:#ffd54a;
-font-size:42px;
-font-weight:900;
-letter-spacing:3px
-}
-
-.details{
-display:flex;
-justify-content:space-between;
-gap:10px;
-padding:13px 0;
-border-bottom:1px solid #293d54;
-font-size:13px
-}
-
-.details:last-child{border-bottom:none}
-
-.value{
-color:#00f5a0;
-font-weight:bold;
-text-align:right
-}
-
-.notice{
-margin-top:16px;
-padding:13px;
-border-radius:10px;
-background:#332b17;
-color:#ffd66b;
-font-size:12px;
-line-height:1.6
-}
-
-.history-item{
-padding:13px;
-margin-top:10px;
-border-radius:10px;
-background:#142238;
-font-size:13px;
-color:#9bb0c6
-}
-
-.empty{
-text-align:center;
-color:#8195ab;
-padding:25px 5px;
-font-size:13px
-}
-
-.price-box{
-text-align:center;
-padding:18px;
-background:#0d1929;
-border:1px solid #263c55;
-border-radius:12px;
-margin-top:15px
-}
-
-.live-price{
-font-size:27px;
-font-weight:bold;
-color:#00f5a0;
-margin-top:10px
-}
-
-.live-status{
-font-size:12px;
-margin-top:9px;
-color:#ffd66b
-}
-
-.dot{
-display:inline-block;
-width:8px;
-height:8px;
-border-radius:50%;
-background:#ffd54a;
-margin-right:6px
-}
-
-.footer{
-text-align:center;
-color:#52677f;
-font-size:11px;
-margin-top:35px;
-padding-bottom:15px
+footer{
+ text-align:center;
+ color:#61766c;
+ font-size:11px;
+ padding:20px;
 }
 </style>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
-
 </head>
 
 <body>
 
-<div class="app">
-
 <header>
-<div class="logo">SUREYA AI</div>
-<div class="subtitle">TRADING PRO</div>
-<div class="version">ADVANCED TRADING SIGNALS • V1</div>
+ <h1>SUREYA AI</h1>
+ <p>TRADING PRO</p>
 </header>
 
-<div class="nav">
-<button id="navPairs" class="active" onclick="showPage('pairs')">Pairs</button>
-<button id="navTime" onclick="showPage('time')">Time</button>
-<button id="navSignal" onclick="showPage('signal')">Signal</button>
-</div>
+<nav>
+ <button class="active" onclick="showPage('pairs',this)">PAIRS</button>
+ <button onclick="showPage('time',this)">TIME</button>
+ <button onclick="showPage('signal',this)">SIGNAL</button>
+</nav>
 
-<!-- PAIRS -->
+<div class="container">
 
+<!-- PAIRS PAGE -->
 <section id="pairs" class="page active">
 
-<div class="heading">Select Currency Pair</div>
-<div class="description">Choose your trading asset</div>
+ <div class="card">
+  <h2>Currency Pair</h2>
 
-<div class="section-label">CURRENCY PAIRS</div>
+  <label>Select Trading Pair</label>
 
-<div class="grid" id="pairGrid">
-
-<div class="option selected" data-pair="EUR/USD">
-<strong>EUR/USD</strong>
-<small>Euro / US Dollar</small>
-</div>
-
-<div class="option" data-pair="GBP/USD">
-<strong>GBP/USD</strong>
-<small>British Pound</small>
-</div>
-
-<div class="option" data-pair="USD/JPY">
-<strong>USD/JPY</strong>
-<small>US Dollar / Yen</small>
-</div>
-
-<div class="option" data-pair="AUD/USD">
-<strong>AUD/USD</strong>
-<small>Australian Dollar</small>
-</div>
-
-<div class="option" data-pair="EUR/USD OTC">
-<strong>EUR/USD OTC</strong>
-<small>OTC Market</small>
-</div>
-
-<div class="option" data-pair="GBP/USD OTC">
-<strong>GBP/USD OTC</strong>
-<small>OTC Market</small>
-</div>
-
-</div>
-
-<button class="button" onclick="goToTime()">CONTINUE →</button>
-
-</section>
-
-<!-- TIME -->
-
-<section id="time" class="page">
-
-<div class="heading">Select Time Frame</div>
-<div class="description">Choose your analysis period</div>
-
-<div class="section-label">AVAILABLE TIME FRAMES</div>
-
-<div class="grid" id="timeGrid">
-
-<div class="option" data-time="3s">
-<strong>3s</strong><small>Lightning</small>
-</div>
-
-<div class="option" data-time="5s">
-<strong>5s</strong><small>Ultra Fast</small>
-</div>
-
-<div class="option" data-time="10s">
-<strong>10s</strong><small>Fast</small>
-</div>
-
-<div class="option" data-time="15s">
-<strong>15s</strong><small>Medium</small>
-</div>
-
-<div class="option selected" data-time="30s">
-<strong>30s</strong><small>Stable</small>
-</div>
-
-<div class="option" data-time="1m">
-<strong>1m</strong><small>1 Minute</small>
-</div>
-
-<div class="option" data-time="2m">
-<strong>2m</strong><small>2 Minutes</small>
-</div>
-
-<div class="option" data-time="3m">
-<strong>3m</strong><small>3 Minutes</small>
-</div>
-
-<div class="option" data-time="5m">
-<strong>5m</strong><small>5 Minutes</small>
-</div>
-
-</div>
-
-<button class="button" onclick="goToSignal()">CONTINUE →</button>
-
-<button class="back" onclick="showPage('pairs')">← BACK TO PAIRS</button>
-
-</section>
-
-<!-- SIGNAL -->
-
-<section id="signal" class="page">
-
-<div class="heading">AI Signal Analysis</div>
-<div class="description">Live market data and technical analysis</div>
-
-<div class="card">
-
-<div class="card-title" style="text-align:center">
-CURRENT SIGNAL
-</div>
-
-<div class="signal" id="signalText">WAIT</div>
-
-<div class="details">
-<span>Currency Pair</span>
-<span class="value" id="showPair">EUR/USD</span>
-</div>
-
-<div class="details">
-<span>Time Frame</span>
-<span class="value" id="showTime">30s</span>
-</div>
-
-<div class="details">
-<span>Confidence</span>
-<span class="value">Not verified</span>
-</div>
-
-<div class="details">
-<span>System Status</span>
-<span class="value" id="systemStatus">WAITING</span>
-</div>
-
-</div>
-
-<div class="price-box">
-
-<div class="card-title">LIVE MARKET PRICE</div>
-
-<div class="live-price" id="livePrice">---</div>
-
-<div class="live-status" id="connectionStatus">
-<span class="dot"></span>NOT CONNECTED
-</div>
-
-<div class="details">
-<span>Bid</span>
-<span class="value" id="bidPrice">---</span>
-</div>
-
-<div class="details">
-<span>Ask</span>
-<span class="value" id="askPrice">---</span>
-</div>
-
-<div class="details">
-<span>Last Update</span>
-<span class="value" id="lastUpdate">---</span>
-</div>
-
-</div>
-
-<div class="notice" id="notice">
-Press START LIVE ANALYSIS to connect to the market data feed.
-</div>
-
-<button class="button" id="analyzeButton" onclick="startAnalysis()">
-START LIVE ANALYSIS
-</button>
-
-<div class="card">
-
-<div class="card-title">TECHNICAL INDICATORS</div>
-
-<div class="details">
-<span>EMA 9</span>
-<span class="value" id="ema9">---</span>
-</div>
-
-<div class="details">
-<span>EMA 21</span>
-<span class="value" id="ema21">---</span>
-</div>
-
-<div class="details">
-<span>RSI 14</span>
-<span class="value" id="rsiValue">---</span>
-</div>
-
-<div class="details">
-<span>Closed Candles</span>
-<span class="value" id="candleCount">0</span>
-</div>
-
-</div>
-
-<div class="card">
-
-<div class="card-title">SIGNAL HISTORY</div>
-
-<div id="historyList" class="empty">
-No signals generated yet.
-</div>
-
-</div>
-
-<div class="card">
-
-<div class="card-title">SCANNER INFORMATION</div>
-
-<div class="details">
-<span>Platform</span>
-<span class="value">Pocket Option</span>
-</div>
-
-<div class="details">
-<span>Data Source</span>
-<span class="value">biquote</span>
-</div>
-
-<div class="details">
-<span>Analysis Engine</span>
-<span class="value">EMA + RSI Rules</span>
-</div>
-
-<div class="details">
-<span>OTC Data</span>
-<span class="value">Not supported</span>
-</div>
-
-<div class="details">
-<span>Actual Accuracy</span>
-<span class="value">Not verified</span>
-</div>
-
-</div>
-
-<button class="back" onclick="showPage('time')">← BACK TO TIME FRAME</button>
-
-<button class="back" onclick="showPage('pairs')">← BACK TO PAIRS</button>
-
-</section>
-
-<div class="footer">
-SUREYA AI TRADING PRO V1<br>
-Live Market Data • Technical Analysis
-</div>
-
-</div>
-
-<script>
-
-let selectedPair="EUR/USD";
-let selectedTime="30s";
-
-let connection=null;
-let currentSymbol=null;
-let candles=[];
-let currentCandle=null;
-let latestPrice=null;
-let isRunning=false;
-
-const symbolMap={
-"EUR/USD":"EURUSD",
-"GBP/USD":"GBPUSD",
-"USD/JPY":"USDJPY",
-"AUD/USD":"AUDUSD"
-};
-
-function showPage(page){
-
-document.querySelectorAll(".page").forEach(p=>{
-p.classList.remove("active");
-});
-
-document.getElementById(page).classList.add("active");
-
-document.querySelectorAll(".nav button").forEach(b=>{
-b.classList.remove("active");
-});
-
-if(page==="pairs")navPairs.classList.add("active");
-if(page==="time")navTime.classList.add("active");
-if(page==="signal")navSignal.classList.add("active");
-
-}
-
-document.querySelectorAll("#pairGrid .option").forEach(option=>{
-
-option.addEventListener("click",function(){
-
-document.querySelectorAll("#pairGrid .option").forEach(item=>{
-item.classList.remove("selected");
-});
-
-this.classList.add("selected");
-
-selectedPair=this.dataset.pair;
-
-localStorage.setItem("sureyaPair",selectedPair);
-
-});
-
-});
-
-document.querySelectorAll("#timeGrid .option").forEach(option=>{
-
-option.addEventListener("click",function(){
-
-document.querySelectorAll("#timeGrid .option").forEach(item=>{
-item.classList.remove("selected");
-});
-
-this.classList.add("selected");
-
-selectedTime=this.dataset.time;
-
-localStorage.setItem("sureyaTime",selectedTime);
-
-});
-
-});
-
-function goToTime(){
-showPage("time");
-}
-
-function goToSignal(){
-
-if(isRunning && currentSymbol!==symbolMap[selectedPair]){
-stopAnalysis();
-}
-
-showPair.textContent=selectedPair;
-showTime.textContent=selectedTime;
-
-showPage("signal");
-
-}
-
-function timeframeSeconds(){
-
-const value=parseInt(selectedTime);
-
-if(selectedTime.endsWith("m")){
-return value*60;
-}
-
-return value;
-}
-
-function resetAnalysis(){
-
-candles=[];
-currentCandle=null;
-latestPrice=null;
-
-livePrice.textContent="---";
-bidPrice.textContent="---";
-askPrice.textContent="---";
-lastUpdate.textContent="---";
-
-ema9.textContent="---";
-ema21.textContent="---";
-rsiValue.textContent="---";
-candleCount.textContent="0";
-
-signalText.textContent="WAIT";
-signalText.style.color="#ffd54a";
-
-historyList.innerHTML="No signals generated yet.";
-
-}
-
-function setStatus(message,color){
-
-connectionStatus.innerHTML=
-'<span class="dot" style="background:'+color+'"></span>'+message;
-
-}
-
-function startAnalysis(){
-
-if(isRunning){
-return;
-}
-
-if(selectedPair.includes("OTC")){
-
-notice.textContent=
-"OTC pairs are not available from this external market data feed. Please select a standard currency pair.";
-
-return;
-
-}
-
-if(!window.signalR){
-
-notice.textContent=
-"SignalR library could not load. Please check your internet connection and reload the page.";
-
-return;
-
-}
-
-const symbol=symbolMap[selectedPair];
-
-if(!symbol){
-
-notice.textContent="Selected pair is not supported.";
-
-return;
-
-}
-
-resetAnalysis();
-
-currentSymbol=symbol;
-
-isRunning=true;
-
-analyzeButton.disabled=true;
-analyzeButton.textContent="CONNECTING...";
-
-systemStatus.textContent="CONNECTING";
-
-setStatus("CONNECTING TO LIVE FEED","#ffd54a");
-
-notice.textContent=
-"Connecting to live market data. Please wait...";
-
-connection=new signalR.HubConnectionBuilder()
-.withUrl("https://biquote.io/hubs/tick")
-.withAutomaticReconnect()
-.build();
-
-connection.on("ReceiveTick",function(tick){
-
-if(!tick || tick.symbol!==currentSymbol){
-return;
-}
-
-processTick(tick);
-
-});
-
-connection.onreconnecting(function(){
-
-systemStatus.textContent="RECONNECTING";
-setStatus("RECONNECTING","#ffd54a");
-
-});
-
-connection.onreconnected(async function(){
-
-try{
-
-await connection.invoke("Subscribe",[currentSymbol]);
-
-systemStatus.textContent="CONNECTED";
-setStatus("LIVE DATA CONNECTED","#00f5a0");
-
-}catch(error){
-
-console.log(error);
-
-}
-
-});
-
-connection.onclose(function(){
-
-if(isRunning){
-
-systemStatus.textContent="DISCONNECTED";
-setStatus("CONNECTION LOST","#ff5555");
-
-notice.textContent=
-"Connection lost. Press START LIVE ANALYSIS to try again.";
-
-isRunning=false;
-
-analyzeButton.disabled=false;
-analyzeButton.textContent="START LIVE ANALYSIS";
-
-}
-
-});
-
-connection.start()
-
-.then(async function(){
-
-await connection.invoke("Subscribe",[currentSymbol]);
-
-systemStatus.textContent="CONNECTED";
-
-setStatus("LIVE DATA CONNECTED","#00f5a0");
-
-notice.textContent=
-"Live market data connected. Collecting candles for analysis. Please wait for sufficient data.";
-
-analyzeButton.textContent="LIVE ANALYSIS RUNNING";
-
-})
-
-.catch(function(error){
-
-console.log(error);
-
-systemStatus.textContent="CONNECTION ERROR";
-
-setStatus("CONNECTION FAILED","#ff5555");
-
-notice.textContent=
-"Could not connect to the market data feed. Check your internet connection and try again.";
-
-isRunning=false;
-
-analyzeButton.disabled=false;
-analyzeButton.textContent="START LIVE ANALYSIS";
-
-});
-
-}
-
-function processTick(tick){
-
-const price=Number(tick.mid);
-const bid=Number(tick.bid);
-const ask=Number(tick.ask);
-
-if(!Number.isFinite(price) || price<=0){
-return;
-}
-
-latestPrice=price;
-
-livePrice.textContent=price.toFixed(5);
-
-bidPrice.textContent=Number.isFinite(bid)?bid.toFixed(5):"---";
-askPrice.textContent=Number.isFinite(ask)?ask.toFixed(5):"---";
-
-lastUpdate.textContent=new Date().toLocaleTimeString();
-
-const seconds=timeframeSeconds();
-
-const timestamp=tick.timestamp?
-new Date(tick.timestamp).getTime():
-Date.now();
-
-if(!Number.isFinite(timestamp)){
-return;
-}
-
-const bucket=Math.floor(timestamp/(seconds*1000))*(seconds*1000);
-
-if(!currentCandle){
-
-currentCandle={
-time:bucket,
-open:price,
-high:price,
-low:price,
-close:price
-};
-
-return;
-
-}
-
-if(bucket===currentCandle.time){
-
-currentCandle.high=Math.max(currentCandle.high,price);
-currentCandle.low=Math.min(currentCandle.low,price);
-currentCandle.close=price;
-
-return;
-
-}
-
-if(bucket>currentCandle.time){
-
-candles.push(currentCandle);
-
-if(candles.length>200){
-candles.shift();
-}
-
-currentCandle={
-time:bucket,
-open:price,
-high:price,
-low:price,
-close:price
-};
-
-candleCount.textContent=candles.length;
-
-analyzeCandles();
-
-}
-
-}
-
-function calculateEMA(values,period){
-
-if(values.length<period){
-return null;
-}
-
-const multiplier=2/(period+1);
-
-let ema=values.slice(0,period)
-.reduce((a,b)=>a+b,0)/period;
-
-for(let i=period;i<values.length;i++){
-
-ema=(values[i]-ema)*multiplier+ema;
-
-}
-
-return ema;
-
-}
-
-function calculateRSI(values,period=14){
-
-if(values.length<=period){
-return null;
-}
-
-let gains=0;
-let losses=0;
-
-for(let i=values.length-period;i<values.length;i++){
-
-const change=values[i]-values[i-1];
-
-if(change>0){
-gains+=change;
-}else{
-losses+=Math.abs(change);
-}
-
-}
-
-const avgGain=gains/period;
-const avgLoss=losses/period;
-
-if(avgLoss===0){
-return 100;
-}
-
-const rs=avgGain/avgLoss;
-
-return 100-(100/(1+rs));
-
-}
-
-function analyzeCandles(){
-
-const closes=candles.map(c=>c.close);
-
-const e9=calculateEMA(closes,9);
-const e21=calculateEMA(closes,21);
-const rsi=calculateRSI(closes,14);
-
-if(e9===null || e21===null || rsi===null){
-
-signalText.textContent="WAIT";
-systemStatus.textContent="COLLECTING DATA";
-
-notice.textContent=
-"Collecting sufficient closed candles. At least 22 candles are needed before analysis.";
-
-return;
-
-}
-
-ema9.textContent=e9.toFixed(5);
-ema21.textContent=e21.toFixed(5);
-rsiValue.textContent=rsi.toFixed(2);
-
-const last=candles[candles.length-1];
-
-let result="WAIT";
-
-if(e9>e21 && rsi>=50 && rsi<=68 && last.close>last.open){
-
-result="BUY";
-
-}else if(e9<e21 && rsi>=32 && rsi<=50 && last.close<last.open){
-
-result="SELL";
-
-}
-
-displaySignal(result);
-
-}
-
-function displaySignal(result){
-
-signalText.textContent=result;
-
-if(result==="BUY"){
-
-signalText.style.color="#00f5a0";
-
-systemStatus.textContent="BUY CONDITION";
-
-notice.textContent=
-"Rule-based BUY condition detected. This is not a guaranteed trading signal.";
-
-}else if(result==="SELL"){
-
-signalText.style.color="#ff6464";
-
-systemStatus.textContent="SELL CONDITION";
-
-notice.textContent=
-"Rule-based SELL condition detected. This is not a guaranteed trading signal.";
-
-}else{
-
-signalText.style.color="#ffd54a";
-
-systemStatus.textContent="WAITING";
-
-notice.textContent=
-"No clear trading condition detected. Waiting for the next closed candle.";
-
-}
-
-if(result!=="WAIT"){
-
-const lastItem=
-selectedPair+" | "+selectedTime+" | "+result+" | "+new Date().toLocaleTimeString();
-
-const item=document.createElement("div");
-
-item.className="history-item";
-item.textContent=lastItem;
-
-historyList.prepend(item);
-
-while(historyList.children.length>10){
-historyList.removeChild(historyList.lastChild);
-}
-
-}
-
-}
-
-function stopAnalysis(){
-
-isRunning=false;
-
-if(connection){
-
-connection.stop().catch(()=>{});
-
-connection=null;
-
-}
-
-analyzeButton.disabled=false;
-analyzeButton.textContent="START LIVE ANALYSIS";
-
-systemStatus.textContent="STOPPED";
-
-setStatus("NOT CONNECTED","#ffd54a");
-
-}
-
-window.onload=function(){
-
-const savedPair=localStorage.getItem("sureyaPair");
-const savedTime=localStorage.getItem("sureyaTime");
-
-if(savedPair){
-
-selectedPair=savedPair;
-
-document.querySelectorAll("#pairGrid .option").forEach(option=>{
-
-option.classList.toggle(
-"selected",
-option.dataset.pair===selectedPair
-);
-
-});
-
-}
-
-if(savedTime){
-
-selectedTime=savedTime;
-
-document.querySelectorAll("#timeGrid .option").forEach(option=>{
-
-option.classList.toggle(
-"selected",
-option.dataset.time===selectedTime
-);
-
-});
-
-}
-
-};
-
-</script>
-
-</body>
-</html>
+  <select id="pair">
+   <option value="EURUSD">EUR/USD</option>
+   <option value="GBPUSD">
