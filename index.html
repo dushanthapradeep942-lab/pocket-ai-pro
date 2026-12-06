@@ -10,6 +10,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <title>POCKET AI PRO</title>
+
 <style>
 :root{
 --bg:#080b10;--panel:#111821;--line:#2a3542;
@@ -75,11 +76,16 @@ th{color:var(--muted)}
 .analysis-item span{display:block;font-size:10px;color:var(--muted)}
 .analysis-item b{font-size:12px}
 .countdown{font-size:19px;font-weight:900;color:var(--gold);margin-top:9px}
+.scanner-video{width:100%;min-height:180px;max-height:300px;object-fit:contain;background:#030609;border:1px solid #344150;border-radius:10px;margin-top:10px}
+.scanner-buttons{display:flex;gap:8px;margin-top:10px}
+.scanner-buttons button{flex:1}
 @media(min-width:600px){body{padding:18px 0}.app{border:1px solid #293644;border-radius:17px;overflow:hidden}}
 </style>
 </head>
+
 <body>
 <main class="app">
+
 <header class="header">
 <div>
 <div class="brand">POCKET <span>AI PRO</span></div>
@@ -89,7 +95,10 @@ th{color:var(--muted)}
 </header>
 
 <div class="content">
+
+<!-- SIGNAL SCREEN -->
 <section class="screen active" id="signalScreen">
+
 <div class="headrow">
 <div class="headname">✦ AI Trading Signal</div>
 <button class="icon" id="openSettings">⚙</button>
@@ -98,8 +107,38 @@ th{color:var(--muted)}
 <div class="card">
 <div class="pair" id="pairTitle">EUR/USD <span class="chip">OTC</span></div>
 <div class="muted">Selected market · <span id="frameTitle">5 seconds</span></div>
+<div class="muted">Trade expiry · <span id="expiryTitle">30 seconds</span></div>
 </div>
 
+<!-- SCANNER -->
+<div class="card">
+<div class="label">CHART SCANNER</div>
+
+<div class="field">
+<label>Scanner mode</label>
+<select id="scannerMode">
+<option value="camera">CAMERA SCANNER - Another phone</option>
+<option value="screen">SCREEN SCANNER - This phone</option>
+</select>
+</div>
+
+<video id="scannerPreview" class="scanner-video" autoplay playsinline muted></video>
+
+<div class="scanner-buttons">
+<button class="secondary" id="startScanner">START SCANNER</button>
+<button class="secondary" id="stopScanner">STOP</button>
+</div>
+
+<div class="status" id="scannerStatus">Scanner is stopped.</div>
+
+<div class="notice" style="margin-top:10px">
+Camera mode: Use this phone's camera to view a chart on another phone.
+Screen mode: Share this phone's screen to view a chart opened on this phone.
+Preview only — automatic candle recognition is not yet enabled.
+</div>
+</div>
+
+<!-- ANALYSIS ENGINE -->
 <div class="card">
 <div class="label">ADVANCED ANALYSIS ENGINE</div>
 
@@ -161,9 +200,12 @@ th{color:var(--muted)}
 </div>
 
 <div class="notice">Signals are experimental indicator outputs, not guaranteed predictions. Test in demo mode first. No trades are placed automatically.</div>
+
 </section>
 
+<!-- SETTINGS -->
 <section class="screen" id="settingsScreen">
+
 <div class="headrow">
 <div class="headname">Market settings</div>
 <button class="icon" id="closeSettings">✕</button>
@@ -171,6 +213,7 @@ th{color:var(--muted)}
 
 <div class="card">
 <div class="label">MARKET SOURCE</div>
+
 <div class="formrow">
 <div class="field">
 <label>Market type</label>
@@ -179,6 +222,7 @@ th{color:var(--muted)}
 <option value="po_live">Pocket Option Live</option>
 </select>
 </div>
+
 <div class="field">
 <label>Currency pair</label>
 <select id="symbol">
@@ -192,7 +236,7 @@ th{color:var(--muted)}
 </div>
 
 <div class="field" style="margin-top:11px">
-<label>Timeframe</label>
+<label>Chart Timeframe</label>
 <select id="tf">
 <option value="5">5 seconds</option>
 <option value="15">15 seconds</option>
@@ -201,18 +245,31 @@ th{color:var(--muted)}
 </select>
 </div>
 
+<div class="field" style="margin-top:11px">
+<label>Trade Expiry</label>
+<select id="expiry">
+<option value="5">5 seconds</option>
+<option value="15">15 seconds</option>
+<option value="30" selected>30 seconds</option>
+<option value="60">1 minute</option>
+</select>
+</div>
+
 <div class="status">API key is configured privately on the hosting server. Never paste your API key, Pocket Option password or SSID here.</div>
+
 <button class="primary" id="saveSettings">SAVE SETTINGS</button>
 </div>
 
 <div class="notice">OTCharts is an independent third-party read-only data provider, not Pocket Option. Data availability depends on your API plan and instrument access.</div>
 </section>
 
+<!-- HISTORY -->
 <section class="screen" id="historyScreen">
 <div class="headrow">
 <div class="headname">Signal history</div>
 <button class="icon" id="clearHistory">Clear</button>
 </div>
+
 <div class="card">
 <table>
 <thead><tr><th>Time</th><th>Pair</th><th>TF</th><th>Signal</th></tr></thead>
@@ -221,7 +278,9 @@ th{color:var(--muted)}
 </div>
 </section>
 
+<!-- RESULTS -->
 <section class="screen" id="accountScreen">
+
 <div class="headrow"><div class="headname">Result tracker</div></div>
 
 <div class="card">
@@ -252,6 +311,7 @@ th{color:var(--muted)}
 
 <div class="notice">Win rate is calculated from manually recorded wins and losses. It is not a guarantee of future results.</div>
 </section>
+
 </div>
 
 <nav class="nav">
@@ -260,15 +320,17 @@ th{color:var(--muted)}
 <button data-screen="historyScreen"><b>◷</b>History</button>
 <button data-screen="settingsScreen"><b>⚙</b>Settings</button>
 </nav>
+
 </main>
 
 <script>
 const $=id=>document.getElementById(id);
 
-let tf=5,venue='otc',symbol='EURUSD_otc';
+let tf=5,expiry=30,venue='otc',symbol='EURUSD_otc';
 let wins=0,losses=0,buyCount=0,sellCount=0,waitCount=0,history=[];
 let expiryTimer=null;
 let signalExpiry=0;
+let scannerStream=null;
 
 function loadData(){
 try{
@@ -313,7 +375,8 @@ const options=live?
 $('symbol').innerHTML='';
 options.forEach(([value,label])=>{
 const o=document.createElement('option');
-o.value=value;o.textContent=label;
+o.value=value;
+o.textContent=label;
 $('symbol').appendChild(o);
 });
 $('symbol').value=options.some(x=>x[0]===old)?old:options[0][0];
@@ -325,6 +388,7 @@ $('saveSettings').onclick=()=>{
 venue=$('venue').value;
 symbol=$('symbol').value;
 tf=Number($('tf').value);
+expiry=Number($('expiry').value);
 
 $('pairTitle').innerHTML='';
 $('pairTitle').textContent=labelPair()+' ';
@@ -334,31 +398,108 @@ chip.textContent=venue==='otc'?'OTC':'LIVE';
 $('pairTitle').appendChild(chip);
 
 $('frameTitle').textContent=$('tf').selectedOptions[0].textContent;
+$('expiryTitle').textContent=$('expiry').selectedOptions[0].textContent;
+
 saveSettings();
 screen('signalScreen');
 };
 
 function saveSettings(){
 try{
-localStorage.setItem('pocketAISettings',JSON.stringify({venue,symbol,tf}));
+localStorage.setItem('pocketAISettings',JSON.stringify({venue,symbol,tf,expiry}));
 }catch(e){}
 }
 
 function loadSettings(){
 try{
 const s=JSON.parse(localStorage.getItem('pocketAISettings')||'{}');
+
 if(['otc','po_live'].includes(s.venue))$('venue').value=s.venue;
 updatePairOptions();
+
 if($('symbol').querySelector('option[value="'+s.symbol+'"]'))$('symbol').value=s.symbol;
 if([5,15,30,60].includes(Number(s.tf)))$('tf').value=String(s.tf);
+if([5,15,30,60].includes(Number(s.expiry)))$('expiry').value=String(s.expiry);
 
 venue=$('venue').value;
 symbol=$('symbol').value;
 tf=Number($('tf').value);
+expiry=Number($('expiry').value);
+
 $('frameTitle').textContent=$('tf').selectedOptions[0].textContent;
+$('expiryTitle').textContent=$('expiry').selectedOptions[0].textContent;
 $('pairTitle').textContent=labelPair()+' '+(venue==='otc'?'OTC':'LIVE');
+
 }catch(e){}
 }
+
+/* CAMERA / SCREEN SCANNER */
+
+async function startScanner(){
+try{
+stopScanner();
+
+const mode=$('scannerMode').value;
+
+if(!navigator.mediaDevices){
+throw new Error('Camera and screen capture are not supported in this browser.');
+}
+
+if(mode==='camera'){
+if(!navigator.mediaDevices.getUserMedia){
+throw new Error('Camera access is not supported.');
+}
+
+scannerStream=await navigator.mediaDevices.getUserMedia({
+video:{facingMode:{ideal:'environment'}},
+audio:false
+});
+
+}else{
+if(!navigator.mediaDevices.getDisplayMedia){
+throw new Error('Screen sharing is not supported in this browser. Try a supported browser.');
+}
+
+scannerStream=await navigator.mediaDevices.getDisplayMedia({
+video:true,
+audio:false
+});
+}
+
+$('scannerPreview').srcObject=scannerStream;
+$('scannerPreview').play();
+
+$('scannerStatus').textContent=mode==='camera'
+?'Camera scanner is running. Point it at the chart on the other phone.'
+:'Screen scanner is running. Your selected screen is being shared.';
+
+scannerStream.getVideoTracks().forEach(track=>{
+track.onended=()=>{
+stopScanner();
+$('scannerStatus').textContent='Screen or camera sharing has ended.';
+};
+});
+
+}catch(error){
+$('scannerStatus').textContent='Scanner error: '+error.message;
+}
+}
+
+function stopScanner(){
+if(scannerStream){
+scannerStream.getTracks().forEach(track=>track.stop());
+scannerStream=null;
+}
+$('scannerPreview').srcObject=null;
+}
+
+$('startScanner').onclick=startScanner;
+$('stopScanner').onclick=()=>{
+stopScanner();
+$('scannerStatus').textContent='Scanner stopped.';
+};
+
+/* HISTORY */
 
 function renderHistory(){
 $('history').innerHTML='';
@@ -366,6 +507,7 @@ if(!history.length){
 $('history').innerHTML='<tr><td colspan="4">No signals yet</td></tr>';
 return;
 }
+
 history.slice(0,40).forEach(h=>{
 const tr=document.createElement('tr');
 [h.t,h.p,h.f,h.s].forEach(v=>{
@@ -389,6 +531,8 @@ history=history.slice(0,100);
 renderHistory();
 saveData();
 }
+
+/* INDICATORS */
 
 function ema(a,p){
 const k=2/(p+1);
@@ -443,6 +587,7 @@ function haarAnalysis(prices){
 let current=prices.slice(-64);
 const levels=[];
 let level=1;
+
 while(current.length>=4&&level<=3){
 const approx=[],detail=[];
 for(let i=0;i+1<current.length;i+=2){
@@ -450,13 +595,16 @@ approx.push((current[i]+current[i+1])/2);
 detail.push((current[i]-current[i+1])/2);
 }
 if(approx.length<2)break;
+
 const direction=approx.at(-1)-approx.at(-2);
 const energy=detail.reduce((s,x)=>s+x*x,0)/detail.length;
 levels.push({level,direction,energy});
 current=approx;
 level++;
 }
+
 const recent=levels.reduce((s,x)=>s+Math.sign(x.direction),0);
+
 return {
 levels,
 direction:recent>0?1:recent<0?-1:0,
@@ -469,30 +617,39 @@ const returns=[];
 for(let i=1;i<prices.length;i++){
 returns.push((prices[i]-prices[i-1])/prices[i-1]);
 }
+
 const mean=returns.reduce((s,x)=>s+x,0)/returns.length;
 const centered=returns.map(x=>x-mean);
 const gamma=[];
+
 for(let lag=0;lag<=maxLag;lag++){
 let sum=0;
 for(let i=lag;i<centered.length;i++)sum+=centered[i]*centered[i-lag];
 gamma[lag]=sum/centered.length;
 }
+
 if(gamma[0]<=0)return {values:[],direction:0};
+
 let phi=[],previous=[];
 const values=[];
+
 for(let k=1;k<=maxLag;k++){
 let numerator=gamma[k];
 for(let j=1;j<k;j++)numerator-=previous[j-1]*gamma[k-j];
+
 const denominator=gamma[0]-previous.reduce((s,x,j)=>s+x*gamma[j+1],0);
 if(Math.abs(denominator)<1e-15)break;
+
 const reflection=numerator/denominator;
 if(!Number.isFinite(reflection))break;
+
 phi=[];
 for(let j=0;j<k-1;j++)phi[j]=previous[j]-reflection*previous[k-2-j];
 phi[k-1]=reflection;
 previous=phi.slice();
 values.push(reflection);
 }
+
 const first=values[0]||0;
 return {values,direction:Math.abs(first)>.03?Math.sign(first):0};
 }
@@ -593,10 +750,11 @@ e9,e21,rv,kalman:kal.at(-1),
 wave,pacfValue,momentum,last,confirmed,
 ma20,ma30,longTrend,maPriceTrend,
 support:sr.support,resistance:sr.resistance,
-nearSupport,nearResistance,
-momentumDirection
+nearSupport,nearResistance,momentumDirection
 };
 }
+
+/* DETAILS */
 
 function renderDetails(result){
 $('details').style.display='block';
@@ -632,6 +790,8 @@ $('analysisDetails').appendChild(item);
 });
 }
 
+/* EXPIRY COUNTDOWN */
+
 function stopCountdown(){
 if(expiryTimer){
 clearInterval(expiryTimer);
@@ -646,6 +806,7 @@ const box=$('signalCountdown');
 
 function tick(){
 const remaining=Math.max(0,Math.ceil((signalExpiry-Date.now())/1000));
+
 if(remaining<=0){
 stopCountdown();
 box.textContent='SIGNAL EXPIRED';
@@ -654,12 +815,16 @@ $('entry').textContent='Signal expired - scan again';
 $('entryState').textContent='EXPIRED';
 return;
 }
+
 box.textContent='Signal expires in '+remaining+'s';
 box.style.color='var(--gold)';
 }
+
 tick();
 expiryTimer=setInterval(tick,250);
 }
+
+/* GET SIGNAL */
 
 $('getSignal').onclick=async()=>{
 const button=$('getSignal');
@@ -677,18 +842,28 @@ $('details').style.display='none';
 
 try{
 const url=`/api/candles?venue=${encodeURIComponent(venue)}&symbol=${encodeURIComponent(symbol)}&tf=${tf}&limit=500`;
+
 const response=await fetch(url,{cache:'no-store'});
 let data;
-try{data=await response.json()}catch(e){throw Error('Server returned invalid JSON');}
+
+try{
+data=await response.json();
+}catch(e){
+throw Error('Server returned invalid JSON');
+}
 
 if(!response.ok)throw Error(data.error||'Market data request failed');
 if(!data||!Array.isArray(data.candles))throw Error('Candle data format not recognized');
 
 const bars=data.candles;
+
 if(bars.length<30)throw Error('Not enough candles. MA 30 needs at least 30 candles. Received: '+bars.length);
 
 const prices=bars.map(x=>Number(x.close));
-if(prices.some(x=>!Number.isFinite(x)||x<=0))throw Error('Invalid candle prices received.');
+
+if(prices.some(x=>!Number.isFinite(x)||x<=0)){
+throw Error('Invalid candle prices received.');
+}
 
 const result=calculateEngine(prices);
 const sig=result.signal;
@@ -705,8 +880,9 @@ renderDetails(result);
 $('result').innerHTML=`
 <div class="label">FINAL SIGNAL · ${new Date().toLocaleTimeString()}</div>
 <div class="direction ${cls}">${sig==='HIGHER'?'↑ ':sig==='LOWER'?'↓ ':''}${sig}</div>
-<div class="pair" style="margin-top:10px">${labelPair()} · ${tf}s</div>
-<div class="metric">${result.aligned}/6 old indicators aligned</div>
+<div class="pair" style="margin-top:10px">${labelPair()} · ${tf}s chart</div>
+<div class="muted">Trade expiry: ${expiry}s</div>
+<div class="metric">${result.aligned}/6 indicators aligned</div>
 <div class="muted">Score: ${result.score} · RSI: ${result.rv.toFixed(1)}</div>
 <div class="muted">Last close: ${result.last}</div>
 <div class="muted">MA 20: ${result.ma20.toFixed(6)} · MA 30: ${result.ma30.toFixed(6)}</div>
@@ -732,7 +908,7 @@ $('momentumState').textContent='DONE';
 
 historyAdd(sig);
 
-if(sig!=='WAIT')startCountdown(tf);
+if(sig!=='WAIT')startCountdown(expiry);
 
 }catch(error){
 $('result').innerHTML=`
@@ -759,6 +935,8 @@ button.disabled=false;
 button.textContent='GET SIGNAL';
 }
 };
+
+/* HISTORY AND RESULTS BUTTONS */
 
 $('clearHistory').onclick=()=>{
 if(!confirm('Clear signal history?'))return;
@@ -798,15 +976,23 @@ $('sellCount').textContent=sellCount;
 $('waitCount').textContent=waitCount;
 }
 
+/* STARTUP */
+
 loadData();
 loadSettings();
 renderHistory();
 update();
+
+window.addEventListener('beforeunload',stopScanner);
 </script>
+
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js").catch(console.error));
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("/service-worker.js").catch(console.error);
+});
 }
 </script>
+
 </body>
 </html>
