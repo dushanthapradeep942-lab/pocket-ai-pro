@@ -3,222 +3,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101019">
-
-<title>SUREYA AI TRADING PRO</title>
+<meta name="theme-color" content="#080d18">
+<title>SUREYA AI TRADING PRO V1</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-margin:0;
-background:#101019;
-color:white;
-font-family:Arial,sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.app{
-max-width:430px;
-min-height:100vh;
-margin:auto;
-background:#15151f;
-padding:15px;
+body {
+    font-family: Arial, sans-serif;
+    background: #080d18;
+    color: white;
+    min-height: 100vh;
 }
 
-.top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:12px 5px;
-border-bottom:1px solid #292938;
-font-size:13px;
+.app {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 22px 18px;
+    background: linear-gradient(160deg,#101b2d,#080d18 65%);
 }
 
-.top span{color:#8b9cff}
-
-.header{
-text-align:center;
-padding:28px 10px 22px;
+header {
+    text-align: center;
+    padding: 18px 5px 25px;
 }
 
-.icon{
-width:55px;
-height:55px;
-border-radius:50%;
-background:#29293b;
-display:flex;
-align-items:center;
-justify-content:center;
-margin:auto;
-font-size:27px;
+.logo {
+    color: #00f5a0;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 2px;
 }
 
-.logo{
-font-size:25px;
-font-weight:bold;
-margin-top:15px;
+.subtitle {
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-top: 7px;
 }
 
-.logo span{color:#a78bfa}
-
-.subtitle{
-font-size:13px;
-color:#aaaac0;
-margin-top:7px;
+.version {
+    color: #8da4bd;
+    font-size: 11px;
+    margin-top: 9px;
+    letter-spacing: 2px;
 }
 
-.steps{
-display:flex;
-justify-content:center;
-gap:6px;
-margin-top:18px;
+.nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
 }
 
-.steps span{
-background:#252536;
-padding:8px 12px;
-border-radius:20px;
-font-size:11px;
-color:#c5c5d6;
+.nav button {
+    flex: 1;
+    padding: 12px 5px;
+    background: #172438;
+    border: 1px solid #263c55;
+    border-radius: 10px;
+    color: #8fa9c5;
+    font-weight: bold;
 }
 
-.section{
-margin-top:22px;
+.nav button.active {
+    background: #00c987;
+    color: #06150f;
+    border-color: #00f5a0;
 }
 
-.title{
-text-align:center;
-font-size:17px;
-font-weight:bold;
+.page {
+    display: none;
 }
 
-.desc{
-text-align:center;
-font-size:12px;
-color:#88889e;
-margin-top:8px;
+.page.active {
+    display: block;
 }
 
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:10px;
-margin-top:20px;
+.heading {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 8px;
 }
 
-.item{
-background:#20202e;
-border:1px solid #303044;
-border-radius:12px;
-padding:17px 5px;
-text-align:center;
-cursor:pointer;
+.description {
+    color: #91a5bd;
+    font-size: 13px;
+    margin-bottom: 22px;
 }
 
-.item:active{transform:scale(.96)}
-
-.item.selected{
-border:1px solid #a78bfa;
-background:#302747;
+.section-label {
+    color: #00e89a;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 22px 0 12px;
 }
 
-.item .emoji{
-font-size:22px;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 11px;
 }
 
-.item strong{
-display:block;
-margin-top:10px;
-font-size:14px;
+.option {
+    padding: 18px 10px;
+    background: #142238;
+    border: 1px solid #263c55;
+    border-radius: 13px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
 }
 
-.item small{
-display:block;
-margin-top:6px;
-font-size:10px;
-color:#88889e;
+.option.selected {
+    border: 2px solid #00f5a0;
+    background: #12352f;
 }
 
-.button{
-width:100%;
-padding:16px;
-border:0;
-border-radius:12px;
-background:#7861d9;
-color:white;
-font-weight:bold;
-font-size:15px;
-margin-top:22px;
-cursor:pointer;
+.option strong {
+    display: block;
+    font-size: 18px;
+    color: white;
 }
 
-.secondary{
-background:#29293a;
+.option small {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    color: #91a9c1;
 }
 
-.screen{display:none}
-.screen.active{display:block}
-
-.pair{
-background:#20202e;
-border:1px solid #303044;
-padding:17px;
-border-radius:12px;
-margin-top:10px;
-display:flex;
-justify-content:space-between;
-cursor:pointer;
+.option.selected strong {
+    color: #00f5a0;
 }
 
-.pair.selected{
-border-color:#a78bfa;
-background:#302747;
+.button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 22px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg,#00c987,#00f5a0);
+    color: #06150f;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
 }
 
-.badge{
-color:#a78bfa;
-font-size:11px;
+.button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
 
-.signalbox{
-background:#20202e;
-border:1px solid #343449;
-border-radius:15px;
-padding:25px 15px;
-text-align:center;
-margin-top:22px;
+.back {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: 1px solid #30445d;
+    border-radius: 10px;
+    background: #142238;
+    color: white;
+    font-weight: bold;
 }
 
-.signal{
-font-size:43px;
-font-weight:bold;
-color:#facc15;
-margin:20px 0;
+.card {
+    background: #142238;
+    border: 1px solid #263c55;
+    border-radius: 15px;
+    padding: 19px;
+    margin-top: 15px;
 }
 
-.signal.buy{color:#22c55e}
-.signal.sell{color:#ef4444}
-
-.info{
-font-size:12px;
-color:#9999ad;
-line-height:1.8;
+.card-title {
+    color: #91a9c1;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
 }
 
-.status{
-margin-top:18px;
-font-size:12px;
-color:#a78bfa;
+.signal {
+    text-align: center;
+    padding: 25px 10px;
+    color: #ffd54a;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: 3px;
 }
 
-.footer{
-text-align:center;
-font-size:11px;
-color:#68687c;
-margin-top:30px;
-padding-bottom:20px;
+.details {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #293d54;
+    font-size: 13px;
 }
 
+.details:last-child {
+    border-bottom: none;
+}
+
+.value {
+    color: #00f5a0;
+    font-weight: bold;
+}
+
+.notice {
+    margin-top: 16px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #332b17;
+    color: #ffd66b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.history-item {
+    padding: 13px;
+    margin-top: 10px;
+    border-radius: 10px;
+    background: #142238;
+    font-size: 13px;
+    color: #9bb0c6;
+}
+
+.empty {
+    text-align: center;
+    color: #8195ab;
+    padding: 25px 5px;
+    font-size: 13px;
+}
+
+.footer {
+    text-align: center;
+    color: #52677f;
+    font-size: 11px;
+    margin-top: 35px;
+    padding-bottom: 15px;
+}
 </style>
 </head>
 
@@ -226,212 +254,232 @@ padding-bottom:20px;
 
 <div class="app">
 
-<div class="top">
-<span>SUREYA AI</span>
-<span>TRADING PRO</span>
+<header>
+    <div class="logo">SUREYA AI</div>
+    <div class="subtitle">TRADING PRO</div>
+    <div class="version">ADVANCED TRADING SIGNALS • V1</div>
+</header>
+
+<div class="nav">
+    <button id="navPairs" class="active" onclick="showPage('pairs')">Pairs</button>
+    <button id="navTime" onclick="showPage('time')">Time</button>
+    <button id="navSignal" onclick="showPage('signal')">Signal</button>
 </div>
 
-<div class="header">
+<!-- PAIRS PAGE -->
 
-<div class="icon">📈</div>
+<section id="pairs" class="page active">
 
-<div class="logo">
-SUREYA <span>AI</span>
-</div>
+    <div class="heading">Select Currency Pair</div>
+    <div class="description">Choose your trading asset</div>
 
-<div class="subtitle">
-Advanced Trading Signals
-</div>
+    <div class="section-label">CURRENCY PAIRS</div>
 
-<div class="steps">
-<span>● Pairs</span>
-<span>● Time</span>
-<span>● Signal</span>
-</div>
+    <div class="grid" id="pairGrid">
 
-</div>
+        <div class="option selected" data-pair="EUR/USD">
+            <strong>EUR/USD</strong>
+            <small>Euro / US Dollar</small>
+        </div>
 
+        <div class="option" data-pair="GBP/USD">
+            <strong>GBP/USD</strong>
+            <small>British Pound</small>
+        </div>
 
-<!-- PAIR SCREEN -->
+        <div class="option" data-pair="USD/JPY">
+            <strong>USD/JPY</strong>
+            <small>US Dollar / Yen</small>
+        </div>
 
-<div class="screen active" id="pairScreen">
+        <div class="option" data-pair="AUD/USD">
+            <strong>AUD/USD</strong>
+            <small>Australian Dollar</small>
+        </div>
 
-<div class="title">Select Trading Pair</div>
+        <div class="option" data-pair="EUR/USD OTC">
+            <strong>EUR/USD</strong>
+            <small>OTC Market</small>
+        </div>
 
-<div class="desc">
-Choose your Pocket Option asset
-</div>
+        <div class="option" data-pair="GBP/USD OTC">
+            <strong>GBP/USD</strong>
+            <small>OTC Market</small>
+        </div>
 
-<div id="pairs">
+    </div>
 
-<div class="pair selected" onclick="selectPair(this,'EUR/USD')">
-<strong>EUR/USD</strong>
-<span class="badge">FOREX</span>
-</div>
+    <button class="button" onclick="goToTime()">
+        CONTINUE →
+    </button>
 
-<div class="pair" onclick="selectPair(this,'GBP/USD')">
-<strong>GBP/USD</strong>
-<span class="badge">FOREX</span>
-</div>
-
-<div class="pair" onclick="selectPair(this,'USD/JPY')">
-<strong>USD/JPY</strong>
-<span class="badge">FOREX</span>
-</div>
-
-<div class="pair" onclick="selectPair(this,'AUD/USD')">
-<strong>AUD/USD</strong>
-<span class="badge">FOREX</span>
-</div>
-
-<div class="pair" onclick="selectPair(this,'EUR/USD OTC')">
-<strong>EUR/USD OTC</strong>
-<span class="badge">OTC</span>
-</div>
-
-<div class="pair" onclick="selectPair(this,'GBP/USD OTC')">
-<strong>GBP/USD OTC</strong>
-<span class="badge">OTC</span>
-</div>
-
-</div>
-
-<button class="button" onclick="showTime()">
-CONTINUE →
-</button>
-
-</div>
+</section>
 
 
-<!-- TIME SCREEN -->
+<!-- TIME PAGE -->
 
-<div class="screen" id="timeScreen">
+<section id="time" class="page">
 
-<div class="title">Select Time Frame</div>
+    <div class="heading">Select Time Frame</div>
+    <div class="description">Choose your analysis period</div>
 
-<div class="desc">
-Choose your analysis period
-</div>
+    <div class="section-label">AVAILABLE TIME FRAMES</div>
 
-<div class="grid">
+    <div class="grid" id="timeGrid">
 
-<div class="item" onclick="selectTime(this,'3s')">
-<div class="emoji">🍃</div>
-<strong>3s</strong>
-<small>Lightning</small>
-</div>
+        <div class="option" data-time="3s">
+            <strong>3s</strong>
+            <small>Lightning</small>
+        </div>
 
-<div class="item selected" onclick="selectTime(this,'5s')">
-<div class="emoji">⚡</div>
-<strong>5s</strong>
-<small>Ultra Fast</small>
-</div>
+        <div class="option" data-time="5s">
+            <strong>5s</strong>
+            <small>Ultra Fast</small>
+        </div>
 
-<div class="item" onclick="selectTime(this,'10s')">
-<div class="emoji">🔥</div>
-<strong>10s</strong>
-<small>Fast</small>
-</div>
+        <div class="option" data-time="10s">
+            <strong>10s</strong>
+            <small>Fast</small>
+        </div>
 
-<div class="item" onclick="selectTime(this,'15s')">
-<div class="emoji">⭐</div>
-<strong>15s</strong>
-<small>Medium</small>
-</div>
+        <div class="option" data-time="15s">
+            <strong>15s</strong>
+            <small>Medium</small>
+        </div>
 
-<div class="item" onclick="selectTime(this,'30s')">
-<div class="emoji">🎯</div>
-<strong>30s</strong>
-<small>Stable</small>
-</div>
+        <div class="option selected" data-time="30s">
+            <strong>30s</strong>
+            <small>Stable</small>
+        </div>
 
-<div class="item" onclick="selectTime(this,'1m')">
-<div class="emoji">📊</div>
-<strong>1m</strong>
-<small>1 Minute</small>
-</div>
+        <div class="option" data-time="1m">
+            <strong>1m</strong>
+            <small>1 Minute</small>
+        </div>
 
-<div class="item" onclick="selectTime(this,'2m')">
-<div class="emoji">📈</div>
-<strong>2m</strong>
-<small>2 Minutes</small>
-</div>
+        <div class="option" data-time="2m">
+            <strong>2m</strong>
+            <small>2 Minutes</small>
+        </div>
 
-<div class="item" onclick="selectTime(this,'3m')">
-<div class="emoji">🔵</div>
-<strong>3m</strong>
-<small>3 Minutes</small>
-</div>
+        <div class="option" data-time="3m">
+            <strong>3m</strong>
+            <small>3 Minutes</small>
+        </div>
 
-<div class="item" onclick="selectTime(this,'5m')">
-<div class="emoji">🏆</div>
-<strong>5m</strong>
-<small>5 Minutes</small>
-</div>
+        <div class="option" data-time="5m">
+            <strong>5m</strong>
+            <small>5 Minutes</small>
+        </div>
 
-</div>
+    </div>
 
-<div class="info" style="margin-top:20px">
-• Recommended<br>
-• Select a timeframe suitable for your analysis.
-</div>
+    <button class="button" onclick="goToSignal()">
+        CONTINUE →
+    </button>
 
-<button class="button" onclick="showSignal()">
-CONTINUE →
-</button>
+    <button class="back" onclick="showPage('pairs')">
+        ← BACK TO PAIRS
+    </button>
 
-<button class="button secondary" onclick="backPairs()">
-← BACK TO PAIRS
-</button>
+    <div class="description" style="margin-top:18px;text-align:center">
+        Select a timeframe suitable for your analysis.
+    </div>
 
-</div>
+</section>
 
 
-<!-- SIGNAL SCREEN -->
+<!-- SIGNAL PAGE -->
 
-<div class="screen" id="signalScreen">
+<section id="signal" class="page">
 
-<div class="title">Trading Signal</div>
+    <div class="heading">AI Signal Analysis</div>
+    <div class="description">Current trading signal information</div>
 
-<div class="desc">
-Your selected trading setup
-</div>
+    <div class="card">
 
-<div class="signalbox">
+        <div class="card-title" style="text-align:center">
+            CURRENT SIGNAL
+        </div>
 
-<div class="info" id="selectedPair"></div>
+        <div class="signal" id="signalText">WAIT</div>
 
-<div class="signal" id="signal">
-WAIT
-</div>
+        <div class="details">
+            <span>Currency Pair</span>
+            <span class="value" id="showPair">EUR/USD</span>
+        </div>
 
-<div class="info" id="selectedTime"></div>
+        <div class="details">
+            <span>Time Frame</span>
+            <span class="value" id="showTime">30s</span>
+        </div>
 
-<div class="status" id="status">
-CHART DATA REQUIRED
-</div>
+        <div class="details">
+            <span>Confidence</span>
+            <span class="value">Not available</span>
+        </div>
 
-</div>
+        <div class="details">
+            <span>System Status</span>
+            <span class="value" id="systemStatus">WAITING</span>
+        </div>
 
-<button class="button" onclick="analyze()">
-ANALYZE SIGNAL
-</button>
+    </div>
 
-<button class="button secondary" onclick="backTime()">
-← BACK TO TIME
-</button>
+    <div class="notice" id="notice">
+        Chart data required. The analysis engine is not connected yet.
+        No verified BUY or SELL signal is available.
+    </div>
 
-<div class="info" style="text-align:center;margin-top:20px">
-Unverified signals are not displayed as BUY or SELL.
-</div>
+    <button class="button" id="analyzeButton" onclick="startAnalysis()">
+        START AI ANALYSIS
+    </button>
 
-</div>
+    <div class="card">
+        <div class="card-title">SIGNAL HISTORY</div>
+        <div id="historyList" class="empty">
+            No verified signals yet.
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">SCANNER INFORMATION</div>
+
+        <div class="details">
+            <span>Platform</span>
+            <span class="value">Pocket Option</span>
+        </div>
+
+        <div class="details">
+            <span>Analysis</span>
+            <span class="value">Chart data required</span>
+        </div>
+
+        <div class="details">
+            <span>Signal Engine</span>
+            <span class="value">Not connected</span>
+        </div>
+
+        <div class="details">
+            <span>Actual Accuracy</span>
+            <span class="value">Not yet verified</span>
+        </div>
+    </div>
+
+    <button class="back" onclick="showPage('time')">
+        ← BACK TO TIME FRAME
+    </button>
+
+    <button class="back" onclick="showPage('pairs')">
+        ← BACK TO PAIRS
+    </button>
+
+</section>
 
 
 <div class="footer">
-SUREYA AI TRADING PRO © 2026
-<br><br>
-POWERED BY SUREYA AI
+    SUREYA AI TRADING PRO V1<br>
+    Smart Trading Interface
 </div>
 
 </div>
@@ -439,88 +487,158 @@ POWERED BY SUREYA AI
 
 <script>
 
-let selectedPair="EUR/USD";
-let selectedTime="5s";
+let selectedPair = "EUR/USD";
+let selectedTime = "30s";
 
-function showScreen(id){
+function showPage(page) {
 
-document.querySelectorAll(".screen")
-.forEach(s=>s.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(function(p) {
+        p.classList.remove("active");
+    });
 
-document.getElementById(id)
-.classList.add("active");
+    document.getElementById(page).classList.add("active");
 
-}
+    document.querySelectorAll(".nav button").forEach(function(b) {
+        b.classList.remove("active");
+    });
 
-function selectPair(el,pair){
+    if(page === "pairs") {
+        document.getElementById("navPairs").classList.add("active");
+    }
 
-document.querySelectorAll(".pair")
-.forEach(x=>x.classList.remove("selected"));
+    if(page === "time") {
+        document.getElementById("navTime").classList.add("active");
+    }
 
-el.classList.add("selected");
-
-selectedPair=pair;
-
-}
-
-function selectTime(el,time){
-
-document.querySelectorAll(".grid .item")
-.forEach(x=>x.classList.remove("selected"));
-
-el.classList.add("selected");
-
-selectedTime=time;
+    if(page === "signal") {
+        document.getElementById("navSignal").classList.add("active");
+    }
 
 }
 
-function showTime(){
+document.querySelectorAll("#pairGrid .option").forEach(function(option) {
 
-showScreen("timeScreen");
+    option.addEventListener("click", function() {
+
+        document.querySelectorAll("#pairGrid .option").forEach(function(item) {
+            item.classList.remove("selected");
+        });
+
+        this.classList.add("selected");
+
+        selectedPair = this.dataset.pair;
+
+        localStorage.setItem("sureyaPair", selectedPair);
+
+    });
+
+});
+
+
+document.querySelectorAll("#timeGrid .option").forEach(function(option) {
+
+    option.addEventListener("click", function() {
+
+        document.querySelectorAll("#timeGrid .option").forEach(function(item) {
+            item.classList.remove("selected");
+        });
+
+        this.classList.add("selected");
+
+        selectedTime = this.dataset.time;
+
+        localStorage.setItem("sureyaTime", selectedTime);
+
+    });
+
+});
+
+
+function goToTime() {
+    showPage("time");
+}
+
+
+function goToSignal() {
+
+    document.getElementById("showPair").textContent = selectedPair;
+    document.getElementById("showTime").textContent = selectedTime;
+
+    showPage("signal");
 
 }
 
-function backPairs(){
 
-showScreen("pairScreen");
+function startAnalysis() {
 
-}
+    const button = document.getElementById("analyzeButton");
+    const status = document.getElementById("systemStatus");
+    const signal = document.getElementById("signalText");
+    const notice = document.getElementById("notice");
 
-function backTime(){
+    button.disabled = true;
+    button.textContent = "CHECKING DATA...";
 
-showScreen("timeScreen");
+    status.textContent = "CHECKING";
 
-}
+    signal.textContent = "WAIT";
 
-function showSignal(){
+    notice.textContent =
+        "Chart data required. No live chart connection or verified analysis engine is available yet.";
 
-document.getElementById("selectedPair").innerText=
-selectedPair;
+    setTimeout(function() {
 
-document.getElementById("selectedTime").innerText=
-"TIME FRAME: "+selectedTime;
+        status.textContent = "NOT CONNECTED";
 
-document.getElementById("signal").innerText="WAIT";
+        signal.textContent = "WAIT";
 
-document.getElementById("signal").className="signal";
+        notice.textContent =
+            "Analysis cannot be completed because live chart data is not connected. No BUY or SELL signal has been generated.";
 
-document.getElementById("status").innerText=
-"CHART DATA REQUIRED";
+        button.disabled = false;
+        button.textContent = "START AI ANALYSIS";
 
-showScreen("signalScreen");
-
-}
-
-function analyze(){
-
-document.getElementById("signal").innerText="WAIT";
-
-document.getElementById("signal").className="signal";
-
-document.getElementById("status").innerText=
-"AI ANALYSIS ENGINE NOT CONNECTED";
+    }, 1200);
 
 }
+
+
+window.onload = function() {
+
+    const savedPair = localStorage.getItem("sureyaPair");
+    const savedTime = localStorage.getItem("sureyaTime");
+
+    if(savedPair) {
+
+        selectedPair = savedPair;
+
+        document.querySelectorAll("#pairGrid .option").forEach(function(option) {
+
+            option.classList.toggle(
+                "selected",
+                option.dataset.pair === selectedPair
+            );
+
+        });
+
+    }
+
+    if(savedTime) {
+
+        selectedTime = savedTime;
+
+        document.querySelectorAll("#timeGrid .option").forEach(function(option) {
+
+            option.classList.toggle(
+                "selected",
+                option.dataset.time === selectedTime
+            );
+
+        });
+
+    }
+
+};
 
 </script>
 
