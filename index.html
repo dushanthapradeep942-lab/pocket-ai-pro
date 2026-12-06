@@ -1,11 +1,11 @@
 <!doctype html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b10">
-<title>POCKET AI PRO</title><style>
+<title>POCKET AI PRO</title>
+<style>
 :root{
 --bg:#080b10;--panel:#111821;--line:#2a3542;
 --text:#f4f6f8;--muted:#91a0af;
@@ -69,54 +69,102 @@ th{color:var(--muted)}
 .analysis-item{background:#0b121b;padding:9px;border-radius:8px;text-align:left}
 .analysis-item span{display:block;font-size:10px;color:var(--muted)}
 .analysis-item b{font-size:12px}
+.countdown{font-size:19px;font-weight:900;color:var(--gold);margin-top:9px}
 @media(min-width:600px){body{padding:18px 0}.app{border:1px solid #293644;border-radius:17px;overflow:hidden}}
-</style></head><body>
-<main class="app"><header class="header">
+</style>
+</head>
+<body>
+<main class="app">
+<header class="header">
 <div>
 <div class="brand">POCKET <span>AI PRO</span></div>
 <div style="font-size:9px;color:#8190a0;letter-spacing:1.5px">SIGNAL ASSISTANT</div>
 </div>
 <span class="tag" id="conn">● NOT CONNECTED</span>
-</header><div class="content"><section class="screen active" id="signalScreen">
+</header>
+
+<div class="content">
+<section class="screen active" id="signalScreen">
 <div class="headrow">
 <div class="headname">✦ AI Trading Signal</div>
 <button class="icon" id="openSettings">⚙</button>
-</div><div class="card">
+</div>
+
+<div class="card">
 <div class="pair" id="pairTitle">EUR/USD <span class="chip">OTC</span></div>
 <div class="muted">Selected market · <span id="frameTitle">5 seconds</span></div>
-</div><div class="card">
-<div class="label">ADVANCED ANALYSIS ENGINE</div><div class="engine">
+</div>
+
+<div class="card">
+<div class="label">ADVANCED ANALYSIS ENGINE</div>
+
+<div class="engine">
 <div class="ico">✣</div>
 <div><div class="engname">Haar Wavelet</div><div class="engdesc">Multi-scale price decomposition</div></div>
 <span class="engstate" id="waveState">READY</span>
-</div><div class="engine">
+</div>
+
+<div class="engine">
 <div class="ico">⌁</div>
 <div><div class="engname">Kalman Filter</div><div class="engdesc">Adaptive noise reduction</div></div>
 <span class="engstate" id="kalState">READY</span>
-</div><div class="engine">
+</div>
+
+<div class="engine">
 <div class="ico">▥</div>
 <div><div class="engname">PACF Analysis</div><div class="engdesc">Partial autocorrelation of returns</div></div>
 <span class="engstate" id="pacfState">READY</span>
-</div><div class="entry">
+</div>
+
+<div class="engine">
+<div class="ico">↗</div>
+<div><div class="engname">MA 50 / MA 200</div><div class="engdesc">Long-term trend confirmation</div></div>
+<span class="engstate" id="maState">READY</span>
+</div>
+
+<div class="engine">
+<div class="ico">⌖</div>
+<div><div class="engname">Support / Resistance</div><div class="engdesc">Recent price levels</div></div>
+<span class="engstate" id="srState">READY</span>
+</div>
+
+<div class="engine">
+<div class="ico">⚡</div>
+<div><div class="engname">Momentum Confirmation</div><div class="engdesc">Recent price movement</div></div>
+<span class="engstate" id="momentumState">READY</span>
+</div>
+
+<div class="entry">
 <span class="dot"></span>
 <span id="entry">Looking for an entry</span>
 <span class="engstate" id="entryState">READY</span>
-</div><button class="primary" id="getSignal">GET SIGNAL</button>
+</div>
 
+<button class="primary" id="getSignal">GET SIGNAL</button>
 <div class="muted" style="text-align:center;margin-top:8px">Market candles are requested when you press the button.</div>
-</div><div class="card signalbox" id="result">
+</div>
+
+<div class="card signalbox" id="result">
 <div class="label">LATEST SIGNAL</div>
 <div class="direction wait">WAIT</div>
 <div class="muted">Connect market data to analyze.</div>
-</div><div class="card" id="details" style="display:none">
+</div>
+
+<div class="card" id="details" style="display:none">
 <div class="label">ENGINE DETAILS</div>
 <div class="analysis-grid" id="analysisDetails"></div>
-</div><div class="notice">Signals are experimental indicator outputs, not guaranteed predictions. Test in demo mode first. No trades are placed automatically.</div>
-</section><section class="screen" id="settingsScreen">
+</div>
+
+<div class="notice">Signals are experimental indicator outputs, not guaranteed predictions. Test in demo mode first. No trades are placed automatically.</div>
+</section>
+
+<section class="screen" id="settingsScreen">
 <div class="headrow">
 <div class="headname">Market settings</div>
 <button class="icon" id="closeSettings">✕</button>
-</div><div class="card">
+</div>
+
+<div class="card">
 <div class="label">MARKET SOURCE</div>
 <div class="formrow">
 <div class="field">
@@ -136,7 +184,9 @@ th{color:var(--muted)}
 <option value="AUDUSD_otc">AUD/USD</option>
 </select>
 </div>
-</div><div class="field" style="margin-top:11px">
+</div>
+
+<div class="field" style="margin-top:11px">
 <label>Timeframe</label>
 <select id="tf">
 <option value="5">5 seconds</option>
@@ -144,10 +194,16 @@ th{color:var(--muted)}
 <option value="30">30 seconds</option>
 <option value="60">1 minute</option>
 </select>
-</div><div class="status">API key is configured privately on the hosting server. Never paste your API key, Pocket Option password or SSID here.</div>
+</div>
+
+<div class="status">API key is configured privately on the hosting server. Never paste your API key, Pocket Option password or SSID here.</div>
 <button class="primary" id="saveSettings">SAVE SETTINGS</button>
-</div><div class="notice">OTCharts is an independent third-party read-only data provider, not Pocket Option. Data availability depends on your API plan and instrument access.</div>
-</section><section class="screen" id="historyScreen">
+</div>
+
+<div class="notice">OTCharts is an independent third-party read-only data provider, not Pocket Option. Data availability depends on your API plan and instrument access.</div>
+</section>
+
+<section class="screen" id="historyScreen">
 <div class="headrow">
 <div class="headname">Signal history</div>
 <button class="icon" id="clearHistory">Clear</button>
@@ -158,39 +214,56 @@ th{color:var(--muted)}
 <tbody id="history"><tr><td colspan="4">No signals yet</td></tr></tbody>
 </table>
 </div>
-</section><section class="screen" id="accountScreen">
-<div class="headrow"><div class="headname">Result tracker</div></div><div class="card">
+</section>
+
+<section class="screen" id="accountScreen">
+<div class="headrow"><div class="headname">Result tracker</div></div>
+
+<div class="card">
 <div class="label">SIGNAL COUNTS</div>
 <div class="stats">
 <div class="stat"><span class="muted">BUY</span><b class="up" id="buyCount">0</b></div>
 <div class="stat"><span class="muted">SELL</span><b class="down" id="sellCount">0</b></div>
 <div class="stat"><span class="muted">WAIT</span><b id="waitCount">0</b></div>
 </div>
-</div><div class="card">
+</div>
+
+<div class="card">
 <div class="label">TRADE RESULTS</div>
 <div class="stats">
 <div class="stat"><span class="muted">Wins</span><b class="up" id="wins">0</b></div>
 <div class="stat"><span class="muted">Losses</span><b class="down" id="losses">0</b></div>
 <div class="stat"><span class="muted">Win rate</span><b id="rate">--</b></div>
 </div>
+
 <div class="actions">
 <button class="secondary" id="win">MARK WIN</button>
 <button class="secondary" id="loss">MARK LOSS</button>
-</div><button class="danger" id="clearResults">CLEAR RESULTS</button>
+</div>
 
+<button class="danger" id="clearResults">CLEAR RESULTS</button>
 <p class="muted">Manually record the result after expiry. Trades are not verified against your account.</p>
-</div><div class="notice">Win rate is calculated from manually recorded wins and losses. It is not a guarantee of future results.</div>
-</section></div><nav class="nav">
+</div>
+
+<div class="notice">Win rate is calculated from manually recorded wins and losses. It is not a guarantee of future results.</div>
+</section>
+</div>
+
+<nav class="nav">
 <button class="active" data-screen="signalScreen"><b>⌂</b>Signal</button>
 <button data-screen="accountScreen"><b>♙</b>Results</button>
 <button data-screen="historyScreen"><b>◷</b>History</button>
 <button data-screen="settingsScreen"><b>⚙</b>Settings</button>
 </nav>
-</main><script>
+</main>
+
+<script>
 const $=id=>document.getElementById(id);
 
 let tf=5,venue='otc',symbol='EURUSD_otc';
 let wins=0,losses=0,buyCount=0,sellCount=0,waitCount=0,history=[];
+let expiryTimer=null;
+let signalExpiry=0;
 
 function loadData(){
 try{
@@ -201,7 +274,7 @@ buyCount=Number(saved.buyCount)||0;
 sellCount=Number(saved.sellCount)||0;
 waitCount=Number(saved.waitCount)||0;
 history=Array.isArray(saved.history)?saved.history:[];
-}catch(e){console.log('Saved data could not be loaded');}
+}catch(e){}
 }
 
 function saveData(){
@@ -209,7 +282,7 @@ try{
 localStorage.setItem('pocketAIData',JSON.stringify({
 wins,losses,buyCount,sellCount,waitCount,history
 }));
-}catch(e){console.log('Could not save data');}
+}catch(e){}
 }
 
 function screen(id){
@@ -247,12 +320,14 @@ $('saveSettings').onclick=()=>{
 venue=$('venue').value;
 symbol=$('symbol').value;
 tf=Number($('tf').value);
+
 $('pairTitle').innerHTML='';
 $('pairTitle').textContent=labelPair()+' ';
 const chip=document.createElement('span');
 chip.className='chip';
 chip.textContent=venue==='otc'?'OTC':'LIVE';
 $('pairTitle').appendChild(chip);
+
 $('frameTitle').textContent=$('tf').selectedOptions[0].textContent;
 saveSettings();
 screen('signalScreen');
@@ -271,6 +346,7 @@ if(['otc','po_live'].includes(s.venue))$('venue').value=s.venue;
 updatePairOptions();
 if($('symbol').querySelector('option[value="'+s.symbol+'"]'))$('symbol').value=s.symbol;
 if([5,15,30,60].includes(Number(s.tf)))$('tf').value=String(s.tf);
+
 venue=$('venue').value;
 symbol=$('symbol').value;
 tf=Number($('tf').value);
@@ -314,6 +390,12 @@ const k=2/(p+1);
 let v=a[0];
 for(let i=1;i<a.length;i++)v=a[i]*k+v*(1-k);
 return v;
+}
+
+function sma(a,p){
+if(a.length<p)return null;
+const recent=a.slice(-p);
+return recent.reduce((s,x)=>s+x,0)/p;
 }
 
 function rsi(a,p=14){
@@ -410,6 +492,14 @@ const first=values[0]||0;
 return {values,direction:Math.abs(first)>.03?Math.sign(first):0};
 }
 
+function supportResistance(prices){
+const recent=prices.slice(-30);
+return {
+support:Math.min(...recent),
+resistance:Math.max(...recent)
+};
+}
+
 function calculateEngine(prices){
 const e9=ema(prices,9);
 const e21=ema(prices,21);
@@ -417,6 +507,7 @@ const rv=rsi(prices);
 const kal=kalmanSeries(prices);
 const wave=haarAnalysis(prices);
 const pacf=pacfAnalysis(prices);
+
 const last=prices.at(-1);
 const previous=prices.at(-6);
 const momentum=last-previous;
@@ -426,7 +517,26 @@ const momentumDirection=Math.sign(momentum);
 const waveDirection=wave.direction;
 const pacfValue=pacf.values[0]||0;
 
+const ma50=sma(prices,50);
+const ma200=sma(prices,200);
+
+if(ma50===null||ma200===null){
+throw Error('Not enough candles for MA 200. Need at least 200 candles.');
+}
+
+const longTrend=ma50>ma200?1:ma50<ma200?-1:0;
+const maPriceTrend=last>ma50&&last>ma200?1:
+last<ma50&&last<ma200?-1:0;
+
+const sr=supportResistance(prices);
+const distanceToSupport=last-sr.support;
+const distanceToResistance=sr.resistance-last;
+const range=Math.max(0.0000000001,sr.resistance-sr.support);
+const nearSupport=distanceToSupport/range<0.15;
+const nearResistance=distanceToResistance/range<0.15;
+
 const rsiDirection=rv>=55&&rv<75?1:rv<=45&&rv>25?-1:0;
+
 const components=[
 {label:'EMA trend',value:trendDirection},
 {label:'RSI',value:rsiDirection},
@@ -440,33 +550,71 @@ const score=components.reduce((s,x)=>s+x.value,0);
 const positive=components.filter(x=>x.value===1).length;
 const negative=components.filter(x=>x.value===-1).length;
 const aligned=Math.max(positive,negative);
-const direction=score>=4?'HIGHER':score<=-4?'LOWER':'WAIT';
+
+const rawDirection=score>=4?'HIGHER':score<=-4?'LOWER':'WAIT';
 
 let confirmed=false;
-if(direction==='HIGHER'){
-confirmed=trendDirection===1&&waveDirection===1&&kalDirection===1&&rv<75;
-}else if(direction==='LOWER'){
-confirmed=trendDirection===-1&&waveDirection===-1&&kalDirection===-1&&rv>25;
+let signal='WAIT';
+
+if(rawDirection==='HIGHER'){
+confirmed=
+trendDirection===1 &&
+waveDirection===1 &&
+kalDirection===1 &&
+longTrend===1 &&
+maPriceTrend===1 &&
+momentumDirection===1 &&
+!nearResistance &&
+rv<75;
+if(confirmed)signal='HIGHER';
 }
-const signal=confirmed?direction:'WAIT';
+
+if(rawDirection==='LOWER'){
+confirmed=
+trendDirection===-1 &&
+waveDirection===-1 &&
+kalDirection===-1 &&
+longTrend===-1 &&
+maPriceTrend===-1 &&
+momentumDirection===-1 &&
+!nearSupport &&
+rv>25;
+if(confirmed)signal='LOWER';
+}
 
 return {
-signal,score,aligned,components,e9,e21,rv,kalman:kal.at(-1),
-wave,pacfValue,momentum,last,confirmed
+signal,rawDirection,score,aligned,components,
+e9,e21,rv,kalman:kal.at(-1),
+wave,pacfValue,momentum,last,confirmed,
+ma50,ma200,longTrend,maPriceTrend,
+support:sr.support,resistance:sr.resistance,
+nearSupport,nearResistance,
+momentumDirection
 };
 }
 
 function renderDetails(result){
 $('details').style.display='block';
 $('analysisDetails').innerHTML='';
+
 const rows=[
 ['Wavelet direction',result.wave.direction>0?'UP':result.wave.direction<0?'DOWN':'NEUTRAL'],
 ['PACF lag 1',result.pacfValue.toFixed(4)],
 ['EMA trend',result.e9>result.e21?'UP':'DOWN'],
 ['RSI',result.rv.toFixed(1)],
 ['Kalman',result.kalman.toPrecision(8)],
+['MA 50',result.ma50.toFixed(6)],
+['MA 200',result.ma200.toFixed(6)],
+['Long trend',result.longTrend>0?'UP':result.longTrend<0?'DOWN':'FLAT'],
+['Price vs MA',result.maPriceTrend>0?'UP':result.maPriceTrend<0?'DOWN':'MIXED'],
+['Support',result.support.toFixed(6)],
+['Resistance',result.resistance.toFixed(6)],
+['Momentum',result.momentumDirection>0?'UP':result.momentumDirection<0?'DOWN':'FLAT'],
+['Near support',result.nearSupport?'YES':'NO'],
+['Near resistance',result.nearResistance?'YES':'NO'],
 ['Entry check',result.confirmed?'CONFIRMED':'NOT CONFIRMED']
 ];
+
 rows.forEach(([name,value])=>{
 const item=document.createElement('div');
 item.className='analysis-item';
@@ -479,36 +627,60 @@ $('analysisDetails').appendChild(item);
 });
 }
 
-function update(){
-const n=wins+losses;
-$('wins').textContent=wins;
-$('losses').textContent=losses;
-$('rate').textContent=n?(100*wins/n).toFixed(1)+'%':'--';
-$('buyCount').textContent=buyCount;
-$('sellCount').textContent=sellCount;
-$('waitCount').textContent=waitCount;
+function stopCountdown(){
+if(expiryTimer){
+clearInterval(expiryTimer);
+expiryTimer=null;
+}
+}
+
+function startCountdown(seconds){
+stopCountdown();
+signalExpiry=Date.now()+seconds*1000;
+const box=$('signalCountdown');
+
+function tick(){
+const remaining=Math.max(0,Math.ceil((signalExpiry-Date.now())/1000));
+if(remaining<=0){
+stopCountdown();
+box.textContent='SIGNAL EXPIRED';
+box.style.color='var(--red)';
+$('entry').textContent='Signal expired - scan again';
+$('entryState').textContent='EXPIRED';
+return;
+}
+box.textContent='Signal expires in '+remaining+'s';
+box.style.color='var(--gold)';
+}
+tick();
+expiryTimer=setInterval(tick,250);
 }
 
 $('getSignal').onclick=async()=>{
 const button=$('getSignal');
 button.disabled=true;
 button.textContent='ANALYZING...';
+stopCountdown();
+
 $('entry').textContent='Requesting market data';
 $('entryState').textContent='SCANNING';
-['waveState','kalState','pacfState'].forEach(id=>$(id).textContent='RUNNING');
+
+['waveState','kalState','pacfState','maState','srState','momentumState'].forEach(id=>$(id).textContent='RUNNING');
+
 $('result').innerHTML='<div class="label">MARKET ANALYSIS</div><div class="direction wait">…</div><div class="muted">Requesting candle data from server</div>';
 $('details').style.display='none';
 
 try{
-const url=`/api/candles?venue=${encodeURIComponent(venue)}&symbol=${encodeURIComponent(symbol)}&tf=${tf}&limit=120`;
+const url=`/api/candles?venue=${encodeURIComponent(venue)}&symbol=${encodeURIComponent(symbol)}&tf=${tf}&limit=500`;
 const response=await fetch(url,{cache:'no-store'});
 let data;
 try{data=await response.json()}catch(e){throw Error('Server returned invalid JSON');}
+
 if(!response.ok)throw Error(data.error||'Market data request failed');
 if(!data||!Array.isArray(data.candles))throw Error('Candle data format not recognized');
 
 const bars=data.candles;
-if(bars.length<80)throw Error('Not enough candles. At least 80 valid candles are required.');
+if(bars.length<200)throw Error('Not enough candles. MA 200 needs at least 200 candles. Received: '+bars.length);
 
 const prices=bars.map(x=>Number(x.close));
 if(prices.some(x=>!Number.isFinite(x)||x<=0))throw Error('Invalid candle prices received.');
@@ -529,37 +701,53 @@ $('result').innerHTML=`
 <div class="label">FINAL SIGNAL · ${new Date().toLocaleTimeString()}</div>
 <div class="direction ${cls}">${sig==='HIGHER'?'↑ ':sig==='LOWER'?'↓ ':''}${sig}</div>
 <div class="pair" style="margin-top:10px">${labelPair()} · ${tf}s</div>
-<div class="metric">${result.aligned}/6 indicators aligned</div>
+<div class="metric">${result.aligned}/6 old indicators aligned</div>
 <div class="muted">Score: ${result.score} · RSI: ${result.rv.toFixed(1)}</div>
 <div class="muted">Last close: ${result.last}</div>
-<div class="muted" style="margin-top:12px">${result.confirmed?'Entry conditions confirmed':'Entry conditions not fully confirmed'}</div>
+<div class="muted">MA 50: ${result.ma50.toFixed(6)} · MA 200: ${result.ma200.toFixed(6)}</div>
+<div class="muted">Support: ${result.support.toFixed(6)}</div>
+<div class="muted">Resistance: ${result.resistance.toFixed(6)}</div>
+<div class="muted">Momentum: ${result.momentumDirection>0?'UP':result.momentumDirection<0?'DOWN':'FLAT'}</div>
+<div class="muted" style="margin-top:12px">${result.confirmed?'All additional entry filters confirmed':'One or more entry filters not confirmed'}</div>
+<div class="countdown" id="signalCountdown">${sig==='WAIT'?'NO ACTIVE SIGNAL':''}</div>
 <div class="muted">Indicator alignment is not a probability of winning.</div>`;
 
 $('entry').textContent=sig==='WAIT'?'Waiting for a confirmed entry':'Entry conditions confirmed';
 $('entryState').textContent=sig==='WAIT'?'WAITING':'CONFIRMED';
+
 $('conn').textContent='● DATA CONNECTED';
 $('conn').style.color='var(--green)';
+
 $('waveState').textContent='DONE';
 $('kalState').textContent='DONE';
 $('pacfState').textContent='DONE';
+$('maState').textContent='DONE';
+$('srState').textContent='DONE';
+$('momentumState').textContent='DONE';
+
 historyAdd(sig);
+
+if(sig!=='WAIT')startCountdown(tf);
 
 }catch(error){
 $('result').innerHTML=`
 <div class="label">SIGNAL NOT AVAILABLE</div>
 <div class="direction wait">WAIT</div>
 <div class="muted">${error.message}</div>`;
+
 $('entry').textContent='Market data unavailable';
 $('entryState').textContent='ERROR';
+
 $('conn').textContent='● DATA ERROR';
 $('conn').style.color='var(--gold)';
+
 waitCount++;
 update();
 saveData();
 historyAdd('WAIT');
 
 }finally{
-['waveState','kalState','pacfState'].forEach(id=>{
+['waveState','kalState','pacfState','maState','srState','momentumState'].forEach(id=>{
 if($(id).textContent==='RUNNING')$(id).textContent='READY';
 });
 button.disabled=false;
@@ -586,7 +774,6 @@ update();
 saveData();
 };
 
-/* Clear only trade results; keep signal counts and history */
 $('clearResults').onclick=()=>{
 if(!confirm('Clear all Wins, Losses and Win Rate? Signal counts and History will remain.'))return;
 wins=0;
@@ -596,9 +783,20 @@ saveData();
 alert('Trade results cleared successfully.');
 };
 
+function update(){
+const n=wins+losses;
+$('wins').textContent=wins;
+$('losses').textContent=losses;
+$('rate').textContent=n?(100*wins/n).toFixed(1)+'%':'--';
+$('buyCount').textContent=buyCount;
+$('sellCount').textContent=sellCount;
+$('waitCount').textContent=waitCount;
+}
+
 loadData();
 loadSettings();
 renderHistory();
 update();
-</script></body>
+</script>
+</body>
 </html>
